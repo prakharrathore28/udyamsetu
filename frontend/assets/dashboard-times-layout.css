@@ -1,0 +1,95 @@
+/* Dashboard work lists and Udyam Times. All newspaper rules stay inside its view. */
+.dashboard-work { min-width: 0; background: white; border: 1px solid #dbe5df; border-radius: 1rem; padding: 1.25rem; }
+.dashboard-work-heading { border-bottom: 1px solid #dbe5df; padding-bottom: .8rem; margin-bottom: 1rem; }
+.dashboard-work h3, .dashboard-work h4 { color: #14532d; font-weight: 700; }
+.dashboard-work h3 { font-size: 1.1rem; }
+.dashboard-work p, .dashboard-work-grid section > div { color: #475569; font-size: .85rem; }
+.dashboard-work-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.dashboard-work-grid section { min-width: 0; background: #f5f8f5; border: 1px solid #e0e8e2; border-radius: .8rem; padding: 1rem; }
+.dashboard-work-grid h4 { margin-bottom: .6rem; }
+.dashboard-work-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .55rem 0; border-bottom: 1px solid #dce5df; }
+.dashboard-work-row > div { min-width: 0; overflow-wrap: anywhere; }
+.dashboard-work-row strong, .dashboard-work-row small { display: block; }
+.dashboard-work-row small { color: #536579; margin-top: .2rem; }
+.dashboard-work button { color: #14532d; font-weight: 700; font-size: .8rem; text-decoration: underline; text-underline-offset: .15em; padding: .35rem .2rem; }
+.dashboard-work-row button { flex: 0 0 auto; }
+@media (max-width: 640px) { .dashboard-work-grid { grid-template-columns: minmax(0,1fr); } }
+
+#view-times { min-width: 0; width: 100%; }
+#view-times > div { width: 100%; max-width: 90rem; margin-inline: auto; padding: clamp(1rem,2.4vw,2.5rem); min-width: 0; }
+#view-times [hidden] { display: none !important; }
+#view-times > div > header { text-align: center; padding: 1rem .75rem; border-block: 4px double #14532d; background: #fff; }
+#view-times #ut-title { margin: .1rem 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.5rem,6vw,5.25rem); line-height: 1.05; letter-spacing: .025em; color: #14532d; }
+#view-times #ut-date { margin-top: .45rem; font-size: .8rem; }
+#view-times > div > section[aria-live="polite"] { display: flex; align-items: stretch; margin-top: .8rem; border: 1px solid #e5d0ad; border-radius: .5rem; background: #fff; }
+#view-times > div > section[aria-live="polite"] > span { display: flex; align-items: center; flex: 0 0 auto; background: #14532d; color: white; padding: .45rem .8rem; border-inline-start: 3px solid #ed982e; border-radius: .4rem; }
+#view-times #ut-ticker { min-width: 0; overflow-wrap: anywhere; padding: .45rem .8rem; text-align: start; }
+#view-times #ut-update { font-weight: 700; }
+#view-times > div > nav { display: flex; flex-wrap: wrap; gap: .4rem; overflow: visible; margin-top: .9rem; }
+#view-times > div > nav button { max-width: 100%; }
+#view-times > div > section:has(#ut-search) { margin-top: 1rem; padding: .85rem; }
+#view-times #ut-paper { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: .8rem; margin-top: 1.4rem; align-items: start; }
+#view-times .ut-section-heading { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.2rem,2.1vw,1.65rem); font-weight: 700; color: #14532d; border-bottom: 2px solid #14532d; padding-bottom: .45rem; text-align: start; }
+#view-times #ut-paper > h2 { grid-column: 1/-1; }
+#view-times .ut-lead-grid, #view-times .ut-secondary-grid, #view-times .ut-news-grid { min-width: 0; display: grid; gap: .8rem; }
+#view-times .ut-news-grid { grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: .8rem; }
+#view-times #ut-paper:has(#ut-secondary:empty) { grid-template-columns: minmax(0,1fr); max-width: 52rem; }
+#view-times .ut-news-card { min-width: 0; display: flex; flex-direction: column; align-items: stretch; border: 1px solid #d7e3da; background: #fff; border-radius: .75rem; padding: clamp(.85rem,1.5vw,1.4rem); text-align: start; }
+#view-times .ut-feature-card { background: #f8fbf7; border-color: #a7c7ae; border-top: 4px solid #228b45; }
+#view-times .ut-card-category { color: #176d3a; font-size: .67rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 800; margin-bottom: .35rem; }
+#view-times .ut-card-title { font-family: Georgia, 'Times New Roman', serif; color: #14532d; font-size: clamp(1.05rem,1.5vw,1.35rem); line-height: 1.35; font-weight: 700; text-align: start; overflow-wrap: anywhere; }
+#view-times .ut-feature-card .ut-card-title { font-size: clamp(1.4rem,2.5vw,2.15rem); }
+#view-times .ut-card-title:hover, #view-times .ut-source-link:hover { text-decoration: underline; }
+#view-times .ut-card-summary { margin-top: .6rem; font-size: .9rem; color: #475569; overflow-wrap: anywhere; }
+#view-times .ut-card-meta { display: flex; flex-wrap: wrap; gap: .25rem .75rem; margin-top: auto; padding-top: .75rem; font-size: .72rem; color: #526276; overflow-wrap: anywhere; }
+#view-times .ut-source-link { color: #14532d; font-weight: 700; text-decoration: underline; text-underline-offset: .15em; }
+#view-times #ut-news-status { margin-top: .75rem; padding: .55rem .75rem; border-inline-start: 3px solid #e99c39; color: #475569; font-size: .78rem; }
+#view-times #ut-news-status h2 { display: inline; font-weight: 700; color: #14532d; margin-inline-end: .5rem; }
+#view-times #ut-news-status p { display: inline; }
+#view-times .ut-category-section, #view-times #ut-results-section { margin-top: 1.6rem; }
+#view-times #ut-budget-edition, #view-times #ut-market { margin-top: 2rem; min-width: 0; }
+#view-times .ut-market-table { max-width: 100%; overflow-x: auto; }
+#view-times table { font-variant-numeric: tabular-nums; }
+#view-times[dir="rtl"] { text-align: right; }
+#view-times[dir="rtl"] .ut-card-title, #view-times[dir="rtl"] .ut-news-card,
+#view-times[dir="rtl"] .ut-section-heading, #view-times[dir="rtl"] table { text-align: start; }
+@media (max-width: 900px) {
+  #view-times .ut-news-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  #view-times #ut-paper, #view-times .ut-news-grid { grid-template-columns: minmax(0,1fr); }
+  #view-times > div > nav { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .5rem; }
+  #view-times > div > section[aria-live="polite"] { flex-direction: column; }
+  #view-times > div > section[aria-live="polite"] > span { align-self: flex-start; }
+}
+
+
+/* Keep the shared header within the viewport even if the remote emblem fails. */
+header img[alt^="State Emblem of India"] { width: 2.2rem; height: 2.75rem; object-fit: contain; }
+#headerProfileName, #headerProfileBlock { max-width: 12rem; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 639px) {
+  header img[alt^="State Emblem of India"] { width: 1.65rem; height: 2rem; }
+  header > div > div.cursor-pointer { min-width: 0; flex-shrink: 1; }
+  #txt-tagline { max-width: 125px; }
+}
+
+#view-times > div > nav { flex-wrap: nowrap; overflow-x: auto; padding: .2rem 0 .5rem; scrollbar-width: thin; }
+#view-times > div > section:has(#ut-search) > div { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#view-times .ut-mode-badge { color: #536579; font-size: .72rem; }
+#view-times .ut-operations { color: #536579; font-size: .72rem; margin-top: .2rem; }
+#view-times .ut-operations summary { cursor: pointer; width: fit-content; }
+#view-times .ut-operations-detail { padding: .4rem 0; line-height: 1.5; }
+#view-times #ut-ticker { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 640px) {
+  #view-times > div > section:has(#ut-search) > div { grid-template-columns: minmax(0,1fr); }
+}
+
+#view-times #ut-paper { align-items: start; }
+#view-times .ut-index-link { color: #14532d; text-align: start; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; line-height: 1.35; padding: .65rem .8rem; border-inline-start: 3px solid #e99c39; background: #fff; border-radius: .3rem; overflow-wrap: anywhere; }
+#view-times .ut-index-link:hover { text-decoration: underline; }
+
+/* The freshness label occupies its own row above the feature and secondary columns. */
+#view-times #ut-front-freshness { grid-column: 1 / -1; }
+
+#view-times .ut-lead-grid { align-content: start; }
+#view-times .ut-feature-card .ut-card-meta { margin-top: .75rem; }

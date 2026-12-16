@@ -1,0 +1,2042 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="./frontend/api-client.js"></script>
+  <title>Udyam Setu — AI-Driven Hyper-Local Business Advisory &amp; Financial Structuring Platform</title>
+  <link href="/assets/udyam.css" rel="stylesheet">
+  <link href="/assets/dashboard-times-layout.css" rel="stylesheet">
+  <link href="/assets/udyam-times-agri.css" rel="stylesheet">
+  <!-- Google Fonts: Inter, Noto Sans Devanagari, and Noto Nastaliq Urdu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Noto+Nastaliq+Urdu:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --dark-green: #14532D;
+      --primary-green: #228B45;
+      --light-green: #EAF5EC;
+      --saffron-accent: #F4A340;
+      --bg-cream: #F5F7F5;
+      --dark-text: #26332B;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #F5F7F5;
+      color: #26332B;
+      transition: all 0.2s ease-in-out;
+    }
+    body.lang-ur {
+      font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', serif, system-ui;
+      direction: rtl;
+      text-align: right;
+    }
+    body.lang-hi, body.lang-mr {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-size: 20px;
+    }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+    .nav-link.active {
+      background-color: #14532D;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .portal-shadow {
+      box-shadow: 0 1px 3px rgba(20, 83, 45, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    /* RTL adjustments */
+    body.lang-ur .rtl-flip {
+      transform: scaleX(-1);
+    }
+    body.lang-ur .text-left {
+      text-align: right !important;
+    }
+    body.lang-ur .text-right {
+      text-align: left !important;
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] flex flex-col antialiased selection:bg-emerald-600 selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP ACCESSIBILITY & GOVT-PORTAL STYLE STRIP -->
+  <div class="bg-[#14532D] text-white text-[11px] px-4 sm:px-8 py-1.5 flex flex-wrap justify-between items-center border-b border-[#228B45]">
+    <div class="flex items-center gap-3">
+      <span class="font-medium tracking-wide">Udyam Setu — AI-Driven Rural Business Advisory Platform</span>
+      <span class="hidden md:inline text-emerald-300">|</span>
+      <span class="hidden md:inline text-emerald-200">Independent Academic Initiative for Rural Micro-Entrepreneurs</span>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <!-- Language Switcher: 🌐 English ▼ -->
+      <div class="flex items-center gap-1.5 bg-[#0b331b] px-2.5 py-1 rounded-lg text-xs border border-emerald-700/60 shadow-xs">
+        <span class="text-sm">🌐</span>
+        <select id="langSelect" onchange="toggleLanguage(this.value)" class="bg-transparent text-white font-semibold border-0 text-xs p-0 pr-1 focus:ring-0 cursor-pointer">
+          <option value="en" class="text-slate-900">English</option>
+          <option value="hi" class="text-slate-900">हिन्दी (Hindi)</option>
+          <option value="ur" class="text-slate-900">اردو (Urdu)</option>
+          <option value="mr" class="text-slate-900">मराठी (Marathi)</option>
+        </select>
+      </div>
+
+      <!-- Accessibility Font Resizer -->
+      <div class="hidden sm:flex items-center gap-1 border-l border-emerald-700 pl-3">
+        <span class="text-emerald-300 text-[10px]">Text:</span>
+        <button onclick="changeFontSize(-1)" class="px-1.5 py-0.5 hover:bg-emerald-800 rounded font-bold" title="Decrease font size">A-</button>
+        <button onclick="changeFontSize(0)" class="px-1.5 py-0.5 hover:bg-emerald-800 rounded font-bold" title="Standard font size">A</button>
+        <button onclick="changeFontSize(1)" class="px-1.5 py-0.5 hover:bg-emerald-800 rounded font-bold" title="Increase font size">A+</button>
+      </div>
+
+      <!-- Help Link -->
+      <button onclick="switchView(&#39;support&#39;)" class="text-emerald-200 hover:text-white flex items-center gap-1">
+        <span class="material-symbols-outlined text-xs">help</span>
+        <span id="txt-help">Help &amp; Support</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN BRAND HEADER (PM-KISAN / AGRI-WELFARE INSPIRED) -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 portal-shadow">
+    <div class="max-w-[1920px] mx-auto px-3 sm:px-5 lg:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Left Section: State Emblem + Udyam Setu Logo, Brand Name & Tagline -->
+      <div class="flex items-center gap-2 sm:gap-3 cursor-pointer shrink-0 min-w-0" onclick="switchView(&#39;landing&#39;)">
+        <!-- State Emblem on Clean White Background -->
+        <div class="bg-white flex items-center justify-center p-1 rounded-md border border-slate-100 shrink-0" title="State Emblem of India">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" alt="State Emblem of India (Lion Capital of Ashoka)" class="h-8 sm:h-11 w-auto object-contain" loading="eager">
+        </div>
+
+        <!-- Vertical Separator Divider -->
+        <div class="h-8 sm:h-10 w-px bg-slate-200 shrink-0"></div>
+
+        <!-- Udyam Setu Original Logo Mark & Name -->
+        <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#14532D] to-[#228B45] flex items-center justify-center text-white shadow-sm shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-[#F4A340]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 17c3-3 6-5 9-5s6 2 9 5"></path>
+              <path d="M4 17v4m16-4v4m-8-9v9"></path>
+              <path d="M12 3v9m0-9 3 3m-3-3-3 3"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-nowrap">
+              <span class="text-base sm:text-lg xl:text-xl font-black tracking-tight text-[#14532D] whitespace-nowrap leading-none">
+                UDYAM <span class="text-[#228B45]">SETU</span>
+              </span>
+              <span class="hidden sm:inline-block text-[10px] font-bold bg-[#F4A340] text-slate-950 px-1.5 py-0.5 rounded whitespace-nowrap shrink-0 leading-none">
+                उद्यम सेतु
+              </span>
+            </div>
+            <p class="text-[10px] sm:text-[11px] font-medium text-slate-500 truncate max-w-[175px] sm:max-w-[260px] mt-0.5" id="txt-tagline">
+              Bridging Rural Ideas with Business Opportunities
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Section: Navigation Menu + Profile + Mobile Hamburger -->
+      <div class="flex items-center gap-1.5 xl:gap-2 shrink-0">
+        <nav id="mainNavigation" class="hidden lg:flex items-center gap-0.5 xl:gap-1 font-semibold text-xs">
+          <button onclick="switchView(&#39;landing&#39;)" id="nav-landing" class="nav-link px-2.5 xl:px-3 py-1.5 rounded-lg text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] transition-colors whitespace-nowrap">
+            Home
+          </button>
+          <button onclick="switchView(&#39;dashboard&#39;)" id="nav-dashboard" class="nav-link px-2.5 xl:px-3 py-1.5 rounded-lg text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] transition-colors whitespace-nowrap">
+            Dashboard
+          </button>
+          <button onclick="switchView(&#39;recommendations&#39;)" id="nav-recommendations" class="nav-link px-2.5 xl:px-3 py-1.5 rounded-lg text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] transition-colors whitespace-nowrap">
+            Opportunities
+          </button>
+          <button onclick="switchView(&#39;planner&#39;)" id="nav-planner" class="nav-link px-2.5 xl:px-3 py-1.5 rounded-lg text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] transition-colors whitespace-nowrap">
+            Financial Planner
+          </button>
+          <button onclick="switchView(&#39;schemes&#39;)" id="nav-schemes" class="nav-link px-2.5 xl:px-3 py-1.5 rounded-lg text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] transition-colors whitespace-nowrap">
+            Schemes
+          </button>
+          <button onclick="switchView(&#39;times&#39;)" id="nav-times" class="nav-link px-2.5 xl:px-3 py-1.5 rounded-lg text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] transition-colors whitespace-nowrap">Udyam Times</button>
+          <button onclick="switchView(&#39;assistant&#39;)" id="nav-assistant" class="nav-link px-2.5 xl:px-3 py-1.5 rounded-lg text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] transition-colors whitespace-nowrap">
+            AI Assistant
+          </button>
+          <button onclick="switchView(&#39;plans&#39;)" id="nav-plans" class="nav-link px-2.5 xl:px-3 py-1.5 rounded-lg text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] transition-colors whitespace-nowrap">
+            My Plans
+          </button>
+          <button onclick="switchView(&#39;support&#39;)" id="nav-support" class="nav-link px-2.5 xl:px-3 py-1.5 rounded-lg text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] transition-colors whitespace-nowrap">
+            Support
+          </button>
+        </nav>
+
+        <!-- Profile Pill -->
+        <button onclick="switchView(&#39;profile&#39;)" class="flex items-center gap-2 p-1 sm:pr-2.5 rounded-xl border border-slate-200 hover:bg-[#EAF5EC] transition-colors shrink-0" title="Account profile" aria-label="Account profile">
+          <div class="w-8 h-8 rounded-full bg-[#14532D] text-white font-bold text-xs flex items-center justify-center shrink-0">
+            <span id="headerProfileInitials">?</span>
+          </div>
+          <div class="hidden xl:block text-left text-xs leading-tight">
+            <span class="block font-bold text-slate-900 whitespace-nowrap" id="headerProfileName">Sign in</span>
+            <span class="block text-[10px] text-emerald-700 font-semibold whitespace-nowrap" id="headerProfileBlock">Account</span>
+          </div>
+        </button>
+
+        <!-- Mobile & Tablet Hamburger Toggle -->
+        <button id="mobileMenuToggle" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" class="lg:hidden p-2 rounded-xl border border-slate-200 text-[#14532D] hover:bg-[#EAF5EC] transition-colors shrink-0 flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl" id="mobileMenuIcon">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile / Tablet Navigation Drawer -->
+    <div id="mobileNavDrawer" class="hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 shadow-lg">
+      <button onclick="switchView(&#39;landing&#39;); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] block">Home</button>
+      <button onclick="switchView(&#39;dashboard&#39;); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] block">Portal Dashboard</button>
+      <button onclick="switchView(&#39;recommendations&#39;); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] block">Business Opportunities</button>
+      <button onclick="switchView(&#39;planner&#39;); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] block">Financial Planner &amp; EMI</button>
+      <button onclick="switchView(&#39;schemes&#39;); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] block">Government Schemes</button>
+      <button onclick="switchView(&#39;times&#39;); toggleMobileMenu(false)" id="mobile-times" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] block">Udyam Times</button>
+      <button onclick="switchView(&#39;assistant&#39;); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] block">AI Assistant</button>
+      <button onclick="switchView(&#39;plans&#39;); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] block">My Business Plans</button>
+      <button onclick="switchView(&#39;support&#39;); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D] block">Help &amp; Support</button>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE 1: LANDING PAGE ==================== -->
+  <div id="view-landing" class="tab-view active flex-1">
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-b from-[#EAF5EC]/70 via-[#F5F7F5] to-white py-16 lg:py-24 border-b border-emerald-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-emerald-200 text-[#14532D] text-xs font-bold shadow-xs">
+              <span class="w-2 h-2 rounded-full bg-[#228B45] animate-pulse"></span>
+              <span id="hero-badge">Serving 6.4 Lakh Villages Across Rural India</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-[#14532D] tracking-tight leading-[1.2]" id="hero-title">
+              Turn Your Business Idea into a <span class="text-[#228B45]">Successful Enterprise</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-700 leading-relaxed max-w-xl" id="hero-desc">
+              Discover verified business opportunities tailored for your tehsil, estimate startup investments and profit margins, explore eligible government subsidies, and receive intelligent AI guidance.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+              <button onclick="switchView(&#39;recommendations&#39;)" class="px-6 py-3.5 rounded-xl bg-[#228B45] hover:bg-[#14532D] text-white font-bold text-sm shadow-md shadow-emerald-900/20 flex items-center justify-center gap-2 transition-all">
+                <span class="material-symbols-outlined text-sm">travel_explore</span>
+                <span id="btn-explore">Explore Business Ideas</span>
+              </button>
+
+              <button onclick="switchView(&#39;planner&#39;)" class="px-6 py-3.5 rounded-xl bg-white hover:bg-[#EAF5EC] border-2 border-[#14532D] text-[#14532D] font-bold text-sm shadow-xs flex items-center justify-center gap-2 transition-all">
+                <span class="material-symbols-outlined text-sm text-[#228B45]">calculate</span>
+                <span id="btn-start-plan">Start Your Business Plan</span>
+              </button>
+            </div>
+
+            <!-- Trust Bar / Key Statistics -->
+            <div class="pt-6 border-t border-emerald-200/80 grid grid-cols-3 gap-4 max-w-md text-xs">
+              <div>
+                <span class="block font-black text-xl text-[#14532D]">12+</span>
+                <span class="text-slate-600">Sectors Covered</span>
+              </div>
+              <div>
+                <span class="block font-black text-xl text-[#228B45]">35%</span>
+                <span class="text-slate-600">PMEGP Subsidy</span>
+              </div>
+              <div>
+                <span class="block font-black text-xl text-[#F4A340]">100%</span>
+                <span class="text-slate-600">Free Platform</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Photograph: Authentic Indian Farmer in Green Agricultural Field -->
+          <div class="lg:col-span-5">
+            <div class="bg-white p-4 sm:p-5 rounded-3xl border-2 border-emerald-100 shadow-xl relative overflow-hidden">
+              <div class="relative rounded-2xl overflow-hidden mb-4 aspect-[4/3] bg-[#EAF5EC]">
+                <img src="/assets/business-catalog-images/vegetable-cultivation.jpg" alt="Indian woman farmer tending vegetable crops in a green field" class="w-full h-full object-cover" loading="eager" decoding="async">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#14532D]/85 via-[#14532D]/20 to-transparent"></div>
+                <div class="absolute bottom-3 left-3 right-3 text-white">
+                  <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-[#F4A340] text-slate-950 px-2 py-0.5 rounded mb-1">आत्मनिर्भर ग्राम</span>
+                  <p class="text-xs sm:text-sm font-bold leading-snug">
+                    Empowering Self-Reliant Rural Enterprises Across India
+                  </p>
+                </div>
+              </div>
+
+              <!-- Quick Highlights list -->
+              <div class="space-y-2 text-xs text-slate-700">
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-[#EAF5EC]/60">
+                  <span class="material-symbols-outlined text-sm text-[#228B45]">check_circle</span>
+                  <span><strong>Zero Fees</strong> — Public welfare architecture for every villager.</span>
+                </div>
+                <div class="flex items-center gap-2 p-2 rounded-lg bg-[#EAF5EC]/60">
+                  <span class="material-symbols-outlined text-sm text-[#228B45]">check_circle</span>
+                  <span><strong>Bank-Ready DPR</strong> — Meets SBI, PNB, and Cooperative standards.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section C: Six Quick Service Tiles (Government-Portal-Inspired) -->
+    <section class="py-16 bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#228B45] bg-[#EAF5EC] px-3 py-1 rounded-full border border-emerald-200">
+            Direct Services Desk
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#14532D] tracking-tight mt-3">
+            Government-Portal-Inspired Service Access
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2">
+            Click any core service below to immediately discover ideas, calculate finances, or consult the AI assistant.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Tile 1 -->
+          <div onclick="switchView(&#39;recommendations&#39;)" class="p-6 rounded-2xl border-2 border-slate-200 hover:border-[#228B45] bg-[#F5F7F5] hover:bg-white transition-all cursor-pointer group shadow-xs hover:shadow-md">
+            <div class="w-12 h-12 rounded-xl bg-[#EAF5EC] text-[#228B45] group-hover:bg-[#228B45] group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+              <span class="material-symbols-outlined text-2xl">search_insights</span>
+            </div>
+            <h3 class="text-base font-bold text-[#14532D] mb-1.5 group-hover:text-[#228B45]">Find Business Ideas</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Discover suitable micro-enterprises based on your district, village raw materials, and starting capital.
+            </p>
+          </div>
+
+          <!-- Tile 2 -->
+          <div onclick="switchView(&#39;planner&#39;)" class="p-6 rounded-2xl border-2 border-slate-200 hover:border-[#228B45] bg-[#F5F7F5] hover:bg-white transition-all cursor-pointer group shadow-xs hover:shadow-md">
+            <div class="w-12 h-12 rounded-xl bg-[#EAF5EC] text-[#228B45] group-hover:bg-[#228B45] group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+              <span class="material-symbols-outlined text-2xl">calculate</span>
+            </div>
+            <h3 class="text-base font-bold text-[#14532D] mb-1.5 group-hover:text-[#228B45]">Calculate Business Investment</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Estimate startup CapEx, machinery quotes, recurring raw materials, monthly revenue, and net profit.
+            </p>
+          </div>
+
+          <!-- Tile 3 -->
+          <div onclick="switchView(&#39;schemes&#39;)" class="p-6 rounded-2xl border-2 border-slate-200 hover:border-[#228B45] bg-[#F5F7F5] hover:bg-white transition-all cursor-pointer group shadow-xs hover:shadow-md">
+            <div class="w-12 h-12 rounded-xl bg-[#EAF5EC] text-[#228B45] group-hover:bg-[#228B45] group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+              <span class="material-symbols-outlined text-2xl">account_balance</span>
+            </div>
+            <h3 class="text-base font-bold text-[#14532D] mb-1.5 group-hover:text-[#228B45]">Check Government Schemes</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Explore PMEGP, PM Mudra, PMFME, and Animal Husbandry infrastructure funds with subsidy criteria.
+            </p>
+          </div>
+
+          <!-- Tile 4 -->
+          <div onclick="switchView(&#39;planner&#39;)" class="p-6 rounded-2xl border-2 border-slate-200 hover:border-[#228B45] bg-[#F5F7F5] hover:bg-white transition-all cursor-pointer group shadow-xs hover:shadow-md">
+            <div class="w-12 h-12 rounded-xl bg-[#EAF5EC] text-[#228B45] group-hover:bg-[#228B45] group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+              <span class="material-symbols-outlined text-2xl">price_change</span>
+            </div>
+            <h3 class="text-base font-bold text-[#14532D] mb-1.5 group-hover:text-[#228B45]">Calculate Loan EMI</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Accurately compute monthly bank debt repayments across 3, 5, or 7-year repayment periods.
+            </p>
+          </div>
+
+          <!-- Tile 5 -->
+          <div onclick="switchView(&#39;assistant&#39;)" class="p-6 rounded-2xl border-2 border-slate-200 hover:border-[#228B45] bg-[#F5F7F5] hover:bg-white transition-all cursor-pointer group shadow-xs hover:shadow-md">
+            <div class="w-12 h-12 rounded-xl bg-[#EAF5EC] text-[#228B45] group-hover:bg-[#228B45] group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+              <span class="material-symbols-outlined text-2xl">smart_toy</span>
+            </div>
+            <h3 class="text-base font-bold text-[#14532D] mb-1.5 group-hover:text-[#228B45]">Ask AI Assistant</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Ask business questions in plain everyday language and get localized feasibility advice instantly.
+            </p>
+          </div>
+
+          <!-- Tile 6 -->
+          <div onclick="switchView(&#39;plans&#39;)" class="p-6 rounded-2xl border-2 border-slate-200 hover:border-[#228B45] bg-[#F5F7F5] hover:bg-white transition-all cursor-pointer group shadow-xs hover:shadow-md">
+            <div class="w-12 h-12 rounded-xl bg-[#EAF5EC] text-[#228B45] group-hover:bg-[#228B45] group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+              <span class="material-symbols-outlined text-2xl">article</span>
+            </div>
+            <h3 class="text-base font-bold text-[#14532D] mb-1.5 group-hover:text-[#228B45]">Create Business Plan</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Create and manage structured business plans, then export saved plan data.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section D: How It Works (5-Step Government Portal Process) -->
+    <section class="py-16 bg-[#F5F7F5]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#228B45] bg-[#EAF5EC] px-3 py-1 rounded-full border border-emerald-200">
+            Citizen Journey
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#14532D] tracking-tight mt-3">
+            5 Simple Steps to Launch Your Village Enterprise
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center relative shadow-xs">
+            <div class="w-10 h-10 rounded-full bg-[#14532D] text-[#F4A340] font-black text-sm mx-auto flex items-center justify-center mb-3">1</div>
+            <h4 class="text-xs font-bold text-[#14532D] mb-1">Create Your Profile</h4>
+            <p class="text-[11px] text-slate-600">Enter state, district, available capital &amp; skills.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center relative shadow-xs">
+            <div class="w-10 h-10 rounded-full bg-[#14532D] text-[#F4A340] font-black text-sm mx-auto flex items-center justify-center mb-3">2</div>
+            <h4 class="text-xs font-bold text-[#14532D] mb-1">Explore Local Opportunities</h4>
+            <p class="text-[11px] text-slate-600">Browse verified village enterprises in your block.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center relative shadow-xs">
+            <div class="w-10 h-10 rounded-full bg-[#14532D] text-[#F4A340] font-black text-sm mx-auto flex items-center justify-center mb-3">3</div>
+            <h4 class="text-xs font-bold text-[#14532D] mb-1">Calculate Your Investment</h4>
+            <p class="text-[11px] text-slate-600">Compute OpEx, machinery, loan EMI &amp; margins.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center relative shadow-xs">
+            <div class="w-10 h-10 rounded-full bg-[#14532D] text-[#F4A340] font-black text-sm mx-auto flex items-center justify-center mb-3">4</div>
+            <h4 class="text-xs font-bold text-[#14532D] mb-1">Check Available Schemes</h4>
+            <p class="text-[11px] text-slate-600">Match 25-35% PMEGP subsidies &amp; Mudra loans.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center relative shadow-xs">
+            <div class="w-10 h-10 rounded-full bg-[#14532D] text-[#F4A340] font-black text-sm mx-auto flex items-center justify-center mb-3">5</div>
+            <h4 class="text-xs font-bold text-[#14532D] mb-1">Generate Business Plan</h4>
+            <p class="text-[11px] text-slate-600">Review the plan and export its saved data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section E: Business categories from the API -->
+    <section class="py-16 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#228B45] bg-[#EAF5EC] px-3 py-1 rounded-full border border-emerald-200">
+              Explore By Sector
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-[#14532D] tracking-tight mt-3">
+              Diverse Rural Micro-Enterprise Categories
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
+              Explore the available business sectors and opportunities suited to your village.
+            </p>
+          </div>
+          <button onclick="switchView('recommendations')" class="text-xs font-bold text-[#228B45] hover:text-[#14532D] shrink-0">
+            Browse Full Directory →
+          </button>
+        </div>
+        <div id="categoryBrowseGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4" aria-live="polite"></div>
+      </div>
+    </section>
+    <!-- Section F: About Udyam Setu & Rural Entrepreneurship Success Stories -->
+    <section class="py-16 bg-[#F5F7F5] border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <!-- About Us Block -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#228B45] bg-[#EAF5EC] px-3 py-1 rounded-full border border-emerald-200">
+              About Udyam Setu
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-[#14532D] tracking-tight">
+              Built for Every Rural Micro-Entrepreneur in Bharat
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Udyam Setu bridges the gap between local village resources and structured business planning. Whether you are starting a dairy unit, a cold-pressed oil mill, a handicraft studio, a kirana store, or a digital service kiosk, our platform provides transparent financial modeling and verified scheme discovery in your preferred language.
+            </p>
+            <div class="grid grid-cols-2 gap-3 pt-2 text-xs">
+              <div class="p-3 rounded-xl bg-[#EAF5EC]/70 border border-emerald-100">
+                <span class="font-bold text-[#14532D] block">Multi-Sector Advisory</span>
+                <span class="text-[11px] text-slate-600">Supports retail, manufacturing, dairy, crafts &amp; services.</span>
+              </div>
+              <div class="p-3 rounded-xl bg-[#EAF5EC]/70 border border-emerald-100">
+                <span class="font-bold text-[#14532D] block">4 Indian Languages</span>
+                <span class="text-[11px] text-slate-600">Accessible in English, हिन्दी, اردو, and मराठी.</span>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl overflow-hidden border border-emerald-100 shadow-md aspect-video">
+              <img src="/assets/business-catalog-images/digital-service-centre.jpg" alt="Illustrative woman entrepreneur using a computer at a rural digital services centre" onerror="handleImageError(this)" class="w-full h-full object-cover" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+
+        <!-- Rural Entrepreneurship Success Stories (Illustrative Demonstration Profiles) -->
+        <div>
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#228B45] bg-[#EAF5EC] px-3 py-1 rounded-full border border-emerald-200">
+              Illustrative Rural Stories
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-[#14532D] tracking-tight mt-3">
+              Inspiration From Across Rural India
+            </h2>
+            <p class="text-xs text-slate-600 mt-1">
+              Representative micro-enterprise journeys across states (sample demonstration profiles).
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+              <div class="h-44 overflow-hidden">
+                <img src="/assets/business-catalog-images/pickle-making.jpg" alt="Illustrative rural entrepreneur preparing and packaging food products" onerror="handleImageError(this)" class="w-full h-full object-cover" loading="lazy" decoding="async">
+              </div>
+              <div class="p-5 space-y-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#228B45] bg-[#EAF5EC] px-2 py-0.5 rounded">Madhya Pradesh • Food Processing</span>
+                <h4 class="text-sm font-bold text-[#14532D]">Sunita Devi &amp; Women SHG Unit</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Started a cold-pressed mustard oil and spice packaging unit with a ₹2.8L CapEx plan and PMFME 35% subsidy guidance.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+              <div class="h-44 overflow-hidden">
+                <img src="/assets/business-catalog-images/dairy-farming.jpg" alt="Illustrative farmer tending cows in a village dairy shed" onerror="handleImageError(this)" class="w-full h-full object-cover" loading="lazy" decoding="async">
+              </div>
+              <div class="p-5 space-y-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#228B45] bg-[#EAF5EC] px-2 py-0.5 rounded">Punjab • Dairy &amp; Livestock</span>
+                <h4 class="text-sm font-bold text-[#14532D]">Harpreet Singh Dairy Chilling Unit</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Structured a 10-cow dairy farm and 200L milk chilling center using the EMI planner and NABARD subsidy checklist.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+              <div class="h-44 overflow-hidden">
+                <img src="/assets/business-catalog-images/handicraft-unit.jpg" alt="Illustrative rural artisan making traditional crafts for a village enterprise" onerror="handleImageError(this)" class="w-full h-full object-cover" loading="lazy" decoding="async">
+              </div>
+              <div class="p-5 space-y-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#228B45] bg-[#EAF5EC] px-2 py-0.5 rounded">Rajasthan • Rural Tourism</span>
+                <h4 class="text-sm font-bold text-[#14532D]">Meera &amp; Mohan Village Homestay</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Converted an ancestral courtyard into an eco-cultural homestay paired with local terracotta handicraft workshops.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PAGE 2: MAIN DASHBOARD (PM-KISAN STYLE) ==================== -->
+  <div id="view-dashboard" class="tab-view flex-1">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+      <!-- A. Dashboard Welcome Banner (Text Left, Wide Photograph Right on Desktop; Stacked on Mobile) -->
+      <div class="bg-gradient-to-r from-[#14532D] to-[#1e6b3d] rounded-2xl overflow-hidden shadow-md border border-emerald-800">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-7 p-6 sm:p-8 text-white space-y-3">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-[#F4A340] text-slate-950 px-2.5 py-0.5 rounded">
+              Udyam Setu Citizen Portal
+            </span>
+            <h2 class="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight leading-snug">
+              Empowering Rural India Through Entrepreneurship
+            </h2>
+            <p class="text-xs sm:text-sm text-emerald-100 leading-relaxed max-w-xl">
+              Discover business opportunities, plan your finances and build a sustainable future.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-2.5">
+              <button onclick="switchView(&#39;recommendations&#39;)" class="px-4 py-2 rounded-xl bg-[#F4A340] hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors">
+                Explore Opportunities
+              </button>
+              <button onclick="switchView(&#39;assistant&#39;)" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold text-xs transition-colors">
+                Ask AI Advisor
+              </button>
+            </div>
+          </div>
+          <div class="lg:col-span-5 h-48 sm:h-56 lg:h-64 w-full">
+            <img src="/assets/business-catalog-images/welding-workshop.jpg" alt="Illustrative rural entrepreneur at a welding and fabrication workshop" onerror="handleImageError(this)" class="w-full h-full object-cover" loading="eager" decoding="async">
+          </div>
+        </div>
+      </div>
+
+      <!-- B. Welcome and Announcement Panel -->
+      <div class="bg-white rounded-2xl border-2 border-emerald-200 p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-slate-100 gap-3">
+          <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#228B45] bg-[#EAF5EC] px-2.5 py-0.5 rounded">
+              Your Dashboard
+            </span>
+            <h1 id="dashboardWelcome" class="text-2xl font-black text-[#14532D] mt-1">Welcome to Udyam Setu</h1>
+            <p class="text-xs text-slate-600">Your digital companion for starting and managing a rural business.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="switchView(&#39;profile&#39;)" class="px-3.5 py-2 rounded-xl bg-[#EAF5EC] text-[#14532D] font-bold text-xs hover:bg-emerald-100 transition-colors flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-sm">badge</span>
+              <span>Edit Profile</span>
+            </button>
+            <button onclick="switchView(&#39;planner&#39;)" class="px-3.5 py-2 rounded-xl bg-[#14532D] text-white font-bold text-xs hover:bg-[#228B45] transition-colors flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-sm">add_circle</span>
+              <span>New Business Plan</span>
+            </button>
+          </div>
+        </div>
+
+
+      </div>
+
+      <!-- C. Quick Access — 6 Service Tiles Grid -->
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-600 mb-3 flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm text-[#228B45]">grid_view</span>
+          Quick Access Services
+        </h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div onclick="switchView(&#39;recommendations&#39;)" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-[#228B45] text-center cursor-pointer transition-all shadow-xs hover:shadow-sm">
+            <span class="material-symbols-outlined text-2xl text-[#228B45] mb-1">search</span>
+            <p class="text-xs font-bold text-[#14532D]">Find Ideas</p>
+            <span class="text-[10px] text-slate-500 block mt-0.5">Local matching</span>
+          </div>
+
+          <div onclick="switchView(&#39;planner&#39;)" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-[#228B45] text-center cursor-pointer transition-all shadow-xs hover:shadow-sm">
+            <span class="material-symbols-outlined text-2xl text-[#228B45] mb-1">monitoring</span>
+            <p class="text-xs font-bold text-[#14532D]">Financial Plan</p>
+            <span class="text-[10px] text-slate-500 block mt-0.5">CapEx &amp; OpEx</span>
+          </div>
+
+          <div onclick="switchView(&#39;schemes&#39;)" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-[#228B45] text-center cursor-pointer transition-all shadow-xs hover:shadow-sm">
+            <span class="material-symbols-outlined text-2xl text-[#228B45] mb-1">account_balance</span>
+            <p class="text-xs font-bold text-[#14532D]">Govt Schemes</p>
+            <span class="text-[10px] text-slate-500 block mt-0.5">Subsidies</span>
+          </div>
+
+          <div onclick="switchView(&#39;planner&#39;)" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-[#228B45] text-center cursor-pointer transition-all shadow-xs hover:shadow-sm">
+            <span class="material-symbols-outlined text-2xl text-[#228B45] mb-1">calculate</span>
+            <p class="text-xs font-bold text-[#14532D]">EMI Calculator</p>
+            <span class="text-[10px] text-slate-500 block mt-0.5">Repayments</span>
+          </div>
+
+          <div onclick="switchView(&#39;assistant&#39;)" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-[#228B45] text-center cursor-pointer transition-all shadow-xs hover:shadow-sm">
+            <span class="material-symbols-outlined text-2xl text-[#228B45] mb-1">smart_toy</span>
+            <p class="text-xs font-bold text-[#14532D]">AI Assistant</p>
+            <span class="text-[10px] text-slate-500 block mt-0.5">Instant Advice</span>
+          </div>
+
+          <div onclick="switchView(&#39;plans&#39;)" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-[#228B45] text-center cursor-pointer transition-all shadow-xs hover:shadow-sm">
+            <span class="material-symbols-outlined text-2xl text-[#228B45] mb-1">folder_open</span>
+            <p class="text-xs font-bold text-[#14532D]">Business Plans</p>
+          <span class="text-[10px] text-slate-500 block mt-0.5" id="dashSavedPlansCount">Loading…</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- D. Entrepreneur Overview & Profile Completion Status -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <h3 class="text-sm font-bold text-[#14532D] flex items-center gap-2">
+              <span class="material-symbols-outlined text-sm text-[#228B45]">account_circle</span>
+              Account and Saved Items
+            </h3>
+            <span id="dashboardProfileStatus" class="text-xs font-bold text-[#228B45] bg-[#EAF5EC] px-2.5 py-0.5 rounded">
+              Loading account…
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-[#F5F7F5] rounded-xl">
+              <span class="text-slate-500 block text-[10px] uppercase font-semibold">Account</span>
+              <span class="font-bold text-[#14532D] text-sm" id="dashAccountName">—</span>
+            </div>
+            <div class="p-3 bg-[#F5F7F5] rounded-xl">
+              <span class="text-slate-500 block text-[10px] uppercase font-semibold">Preferred Language</span>
+              <span class="font-bold text-[#14532D] text-sm" id="dashPreferredLanguage">—</span>
+            </div>
+            <div class="p-3 bg-[#F5F7F5] rounded-xl">
+              <span class="text-slate-500 block text-[10px] uppercase font-semibold">Saved Businesses</span>
+              <span class="font-bold text-[#228B45] text-sm" id="dashSavedBusinessCount">—</span>
+            </div>
+            <div class="p-3 bg-[#F5F7F5] rounded-xl">
+              <span class="text-slate-500 block text-[10px] uppercase font-semibold">Saved Business Plans</span>
+              <span class="font-bold text-[#228B45] text-sm" id="dashPlanStatsCount">—</span>
+            </div>
+            <div class="p-3 bg-[#F5F7F5] rounded-xl">
+              <span class="text-slate-500 block text-[10px] uppercase font-semibold">Location</span>
+              <span class="font-bold text-slate-800" id="dashLocation">Not provided</span>
+            </div>
+            <div class="p-3 bg-[#F5F7F5] rounded-xl">
+              <span class="text-slate-500 block text-[10px] uppercase font-semibold">Recent Activity</span>
+              <span class="font-bold text-slate-800" id="dashRecentActivity">Sign in to view</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <p id="dashboardDataStatus" class="text-xs text-slate-600" role="status" aria-live="polite"></p>
+            <button id="dashboardRetry" type="button" hidden onclick="refreshDashboardData()" class="text-xs font-bold text-[#228B45] underline">Retry dashboard data</button>
+          </div>
+        </div>
+
+        <!-- F. Financial Snapshot Widget -->
+        <div class="lg:col-span-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-[#14532D] pb-3 border-b border-slate-100 flex items-center justify-between">
+              <span>Financial Snapshot</span>
+              <span id="dashFinancialSource" class="text-[10px] font-semibold text-slate-500">Latest saved plan</span>
+            </h3>
+            <div class="space-y-2.5 pt-3 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-600">Startup Investment:</span>
+                <span id="dashFinancialInvestment" class="font-bold text-slate-900">—</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Monthly Revenue:</span>
+                <span id="dashFinancialRevenue" class="font-bold text-[#14532D]">—</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Monthly Expenses (OpEx):</span>
+                <span id="dashFinancialExpenses" class="font-bold text-slate-700">—</span>
+              </div>
+              <div class="flex justify-between pt-2 border-t border-slate-100">
+                <span class="font-bold text-[#14532D]">Net Monthly Profit:</span>
+                <span id="dashFinancialProfit" class="font-black text-[#228B45] text-sm">—</span>
+              </div>
+            </div>
+          </div>
+          <div id="dashFinancialNote" class="mt-4 p-2.5 bg-[#EAF5EC] rounded-xl text-[10px] text-[#14532D] font-medium text-center">
+            Values will appear here when a saved plan is available.
+          </div>
+        </div>
+      </div>
+
+      <section id="dashboardWork" class="dashboard-work" aria-labelledby="dashboardWorkTitle">
+        <div class="dashboard-work-heading"><div><h3 id="dashboardWorkTitle">Your recent work</h3><p>Private records from your account.</p></div></div>
+        <div class="dashboard-work-grid">
+          <section><h4>Recent business plans</h4><div id="dashRecentPlans"></div><button type="button" data-dash-view="plans">View all plans</button></section>
+          <section><h4>Recently updated plans</h4><div id="dashUpdatedPlans"></div></section>
+          <section><h4>Recent financial calculations</h4><div id="dashRecentCalculations"></div><button type="button" data-dash-view="planner">Open Financial Planner</button></section>
+          <section><h4>Recent account activity</h4><div id="dashActivity"></div></section>
+        </div>
+      </section>
+
+      <!-- E. Recommended Business Opportunities Section -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-[#14532D]">Business Opportunities</h3>
+            <p class="text-xs text-slate-600">Live business catalog records. Personalized matching needs profile inputs not stored in the current account.</p>
+          </div>
+          <button onclick="switchView(&#39;recommendations&#39;)" class="text-xs font-bold text-[#228B45] hover:text-[#14532D]">
+            View Business Catalog →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="dashboardBizCards">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 3: BUSINESS RECOMMENDATIONS ==================== -->
+  <div id="view-recommendations" class="tab-view flex-1">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-[#228B45] bg-[#EAF5EC] px-2.5 py-0.5 rounded">
+          Enterprise Blueprint Explorer
+        </span>
+        <h1 class="text-2xl font-black text-[#14532D] mt-1">Rural Business Opportunities Directory</h1>
+        <p class="text-xs text-slate-600 mt-0.5">Filter by sector, search opportunities or skills, and sort by estimated investment or profit.</p>
+
+        <!-- Filters bar -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-100 text-xs">
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Sector Category</label>
+            <select id="recCatSelect" onchange="applyRecFilters()" class="w-full text-xs rounded-xl border border-slate-300 px-3 py-2 bg-white">
+              <option value="All">All categories</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Search Keyword / Skill</label>
+            <input type="text" id="recSearchInput" oninput="applyRecFilters()" placeholder="e.g. Mustard, Solar, Tractor..." class="w-full text-xs rounded-xl border border-slate-300 px-3 py-2">
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Location Scope</label>
+            <select id="recLocSelect" onchange="applyRecFilters()" class="w-full text-xs rounded-xl border border-slate-300 px-3 py-2 bg-white">
+              <option value="All">All India / Pan-India</option>
+              <option value="Madhya Pradesh" selected>Madhya Pradesh (Active State)</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Bihar">Bihar</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Sort By</label>
+            <select id="recSortSelect" onchange="applyRecFilters()" class="w-full text-xs rounded-xl border border-slate-300 px-3 py-2 bg-white">
+              <option value="profit-desc">Highest Monthly Profit</option>
+              <option value="investment-asc">Lowest Investment First</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1" for="recMinInvestment">Minimum Investment (₹)</label>
+            <input type="number" id="recMinInvestment" min="0" step="any" oninput="applyRecFilters()" placeholder="No minimum" class="w-full text-xs rounded-xl border border-slate-300 px-3 py-2">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1" for="recMaxInvestment">Maximum Investment (₹)</label>
+            <input type="number" id="recMaxInvestment" min="0" step="any" oninput="applyRecFilters()" placeholder="No maximum" class="w-full text-xs rounded-xl border border-slate-300 px-3 py-2">
+          </div>
+        </div>
+      </div>
+
+      <!-- Recommendation Cards Grid -->
+      <div id="recCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 4: FINANCIAL PLANNER & EMI CALCULATOR ==================== -->
+  <div id="view-planner" class="tab-view flex-1">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#228B45] bg-[#EAF5EC] px-2.5 py-0.5 rounded">
+            Interactive Financial Calculator
+          </span>
+          <h1 class="text-2xl font-black text-[#14532D] mt-1">Financial Planning &amp; Loan EMI Calculator</h1>
+          <p class="text-xs text-slate-600">Enter cost breakdowns to calculate startup investment, operating profit, EMI and break-even sales.</p>
+          <p class="text-[11px] text-slate-600 mt-2">Calculations are not saved automatically. Use a result’s “Save to history” button to store its type, inputs, results, and date in your private account history. You can calculate without saving.</p>
+        </div>
+        <button onclick="saveCurrentPlan()" class="px-5 py-2.5 rounded-xl bg-[#228B45] hover:bg-[#14532D] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+          <span class="material-symbols-outlined text-sm">save</span>
+          <span>Save to My Business Plans</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Input Form (5 cols) -->
+        <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+          <h3 class="text-sm font-bold text-[#14532D] pb-2 border-b border-slate-100">Financial Parameters</h3>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Business Name / Proposal</label>
+            <input type="text" id="inpBizName" value="Cold-Pressed Mustard Oil Mill" class="w-full text-xs font-bold px-3 py-2 rounded-xl border border-slate-300">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Business Sector</label>
+            <select id="inpBizCat" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option value="Food processing">Food processing</option>
+              <option value="Dairy and livestock">Dairy and livestock</option>
+              <option value="Agriculture-related enterprises">Agriculture-related enterprises</option>
+              <option value="Retail and small shops">Retail and small shops</option>
+              <option value="Handicrafts">Handicrafts</option>
+              <option value="Small manufacturing">Small manufacturing</option>
+              <option value="Digital and local services">Digital and local services</option>
+            </select>
+          </div>
+
+          <div class="p-3 bg-[#F5F7F5] rounded-xl text-xs">
+            <div class="flex justify-between font-semibold mb-1">
+              <span>Startup Investment Breakdown</span>
+              <span id="lblCapEx" class="font-bold text-[#14532D]">—</span>
+            </div>
+            <p class="text-[10px] text-slate-500 mb-2">Enter each cost; the backend returns the total and breakdown.</p>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-[10px] font-semibold text-slate-600">Equipment (₹)<input type="number" id="inpEquipmentCost" min="0" step="0.01" oninput="runFinancialModel()" class="mt-1 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white"></label>
+              <label class="text-[10px] font-semibold text-slate-600">Setup (₹)<input type="number" id="inpSetupCost" min="0" step="0.01" oninput="runFinancialModel()" class="mt-1 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white"></label>
+              <label class="text-[10px] font-semibold text-slate-600">Initial inventory (₹)<input type="number" id="inpInitialInventory" min="0" step="0.01" oninput="runFinancialModel()" class="mt-1 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white"></label>
+              <label class="text-[10px] font-semibold text-slate-600">License / registration (₹)<input type="number" id="inpLicenseCost" min="0" step="0.01" oninput="runFinancialModel()" class="mt-1 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white"></label>
+              <label class="text-[10px] font-semibold text-slate-600 col-span-2">Working capital (₹)<input type="number" id="inpWorkingCapital" min="0" step="0.01" oninput="runFinancialModel()" class="mt-1 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white"></label>
+            </div>
+            <p id="investmentStatus" class="text-[10px] text-slate-500 mt-2" role="status" aria-live="polite">Enter all five amounts to calculate.</p>
+            <button id="investmentRetry" type="button" hidden onclick="retryFinancialCalculator('investment')" class="mt-1 text-[10px] text-[#14532D] underline">Retry investment calculation</button>
+            <button id="investmentSaveHistory" type="button" hidden onclick="saveFinancialCalculation('investment')" class="mt-2 px-3 py-1.5 rounded-lg bg-[#EAF5EC] text-[#14532D] text-[10px] font-bold">Save to history</button>
+            <p id="outInvestmentBreakdown" class="text-[10px] text-slate-600 mt-2" aria-live="polite"></p>
+            <p id="investmentEstimateNotice" hidden class="text-[10px] text-amber-900 bg-amber-50 border border-amber-100 rounded-lg p-2 mt-2"></p>
+            <p id="plannerCatalogReference" hidden class="text-[10px] text-amber-800 mt-2"></p>
+            <input type="hidden" id="inpCapEx" value="0">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span>Available Promoter Equity (Capital)</span>
+              <span id="lblEquity" class="font-bold text-[#228B45]">₹1,00,000</span>
+            </div>
+            <input type="range" id="inpEquity" min="10000" max="500000" step="10000" value="100000" oninput="runFinancialModel()" class="w-full accent-[#228B45]">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 p-3 bg-[#F5F7F5] rounded-xl text-xs">
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Annual Interest Rate (%)</label>
+              <input type="number" id="inpInterestRate" min="0" max="100" value="9.5" step="0.5" oninput="runFinancialModel()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 font-bold bg-white">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Loan Tenure (Years)</label>
+              <select id="inpTenure" onchange="runFinancialModel()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 font-bold bg-white">
+                <option value="1">1 Year</option>
+                <option value="3">3 Years</option>
+                <option value="5" selected>5 Years</option>
+                <option value="7">7 Years</option>
+              </select>
+            </div>
+            <p id="emiStatus" class="col-span-2 text-[10px] text-slate-500" role="status" aria-live="polite">Complete the investment breakdown to calculate EMI.</p>
+            <button id="emiRetry" type="button" hidden onclick="retryFinancialCalculator('emi')" class="col-span-2 text-left text-[10px] text-[#14532D] underline">Retry EMI calculation</button>
+            <button id="emiSaveHistory" type="button" hidden onclick="saveFinancialCalculation('emi')" class="col-span-2 justify-self-start mt-1 px-3 py-1.5 rounded-lg bg-[#EAF5EC] text-[#14532D] text-[10px] font-bold">Save to history</button>
+          </div>
+
+          <div class="p-3 bg-[#F5F7F5] rounded-xl text-xs">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-semibold text-slate-700">Monthly Operating Expense Breakdown</span>
+              <span class="text-[10px] text-slate-500">Total: <strong id="outMonthlyExpenses">—</strong></span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-[10px] font-semibold text-slate-600">Raw materials (₹)<input type="number" id="inpRawMaterialExpenses" min="0" step="0.01" oninput="runFinancialModel()" class="mt-1 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white"></label>
+              <label class="text-[10px] font-semibold text-slate-600">Rent (₹)<input type="number" id="inpRent" min="0" step="0.01" oninput="runFinancialModel()" class="mt-1 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white"></label>
+              <label class="text-[10px] font-semibold text-slate-600">Electricity (₹)<input type="number" id="inpElectricity" min="0" step="0.01" oninput="runFinancialModel()" class="mt-1 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white"></label>
+              <label class="text-[10px] font-semibold text-slate-600">Salaries (₹)<input type="number" id="inpSalaries" min="0" step="0.01" oninput="runFinancialModel()" class="mt-1 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white"></label>
+              <label class="text-[10px] font-semibold text-slate-600">Transportation (₹)<input type="number" id="inpTransportation" min="0" step="0.01" oninput="runFinancialModel()" class="mt-1 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white"></label>
+              <label class="text-[10px] font-semibold text-slate-600">Other expenses (₹)<input type="number" id="inpOtherExpenses" min="0" step="0.01" oninput="runFinancialModel()" class="mt-1 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white"></label>
+            </div>
+            <p id="profitStatus" class="text-[10px] text-slate-500 mt-2" role="status" aria-live="polite">Enter monthly revenue and all expense amounts to calculate.</p>
+            <button id="profitRetry" type="button" hidden onclick="retryFinancialCalculator('profit')" class="mt-1 text-[10px] text-[#14532D] underline">Retry profit calculation</button>
+            <button id="profitSaveHistory" type="button" hidden onclick="saveFinancialCalculation('profit')" class="mt-2 px-3 py-1.5 rounded-lg bg-[#EAF5EC] text-[#14532D] text-[10px] font-bold">Save to history</button>
+            <input type="hidden" id="inpOpEx" value="0">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Expected Monthly Revenue (₹)</label>
+            <input type="number" id="inpRevenue" min="0" step="0.01" oninput="runFinancialModel()" class="w-full text-xs font-bold px-3 py-2 rounded-xl border border-slate-300">
+          </div>
+
+          <div class="p-3 bg-[#F5F7F5] rounded-xl text-xs">
+            <h4 class="font-semibold text-slate-700 mb-2">Break-even Sales Inputs</h4>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-[10px] font-semibold text-slate-600">Fixed monthly costs (₹)<input type="number" id="inpFixedMonthlyCosts" min="0" step="0.01" oninput="runFinancialModel()" class="mt-1 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white"></label>
+              <label class="text-[10px] font-semibold text-slate-600">Variable cost per unit (₹)<input type="number" id="inpVariableCostPerUnit" min="0" step="0.01" oninput="runFinancialModel()" class="mt-1 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white"></label>
+              <label class="text-[10px] font-semibold text-slate-600 col-span-2">Selling price per unit (₹)<input type="number" id="inpSellingPricePerUnit" min="0" step="0.01" oninput="runFinancialModel()" class="mt-1 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white"></label>
+            </div>
+            <p id="breakEvenStatus" class="text-[10px] text-slate-500 mt-2" role="status" aria-live="polite">Enter fixed costs and per-unit amounts to calculate.</p>
+            <button id="breakEvenRetry" type="button" hidden onclick="retryFinancialCalculator('break-even')" class="mt-1 text-[10px] text-[#14532D] underline">Retry break-even calculation</button>
+            <button id="breakEvenSaveHistory" type="button" hidden onclick="saveFinancialCalculation('break-even')" class="mt-2 px-3 py-1.5 rounded-lg bg-[#EAF5EC] text-[#14532D] text-[10px] font-bold">Save to history</button>
+          </div>
+        </div>
+
+        <!-- Output Cards & Charts (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+              <span class="text-[10px] font-semibold text-slate-500 uppercase block">Required Loan</span>
+              <span id="outLoan" class="text-base sm:text-lg font-bold text-slate-900 block mt-1">—</span>
+              <span class="text-[10px] text-slate-400">Principal debt</span>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+              <span class="text-[10px] font-semibold text-slate-500 uppercase block">Monthly EMI</span>
+              <span id="outEMI" class="text-base sm:text-lg font-bold text-[#14532D] block mt-1">—</span>
+              <span class="block text-[10px] text-slate-500 mt-1">Total repayment: <strong id="outTotalRepayment">—</strong></span>
+              <span class="block text-[10px] text-slate-500">Total interest: <strong id="outTotalInterest">—</strong></span>
+              <span id="emiEstimateNotice" hidden class="text-[9px] text-amber-900 block mt-2"></span>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-emerald-300 bg-[#EAF5EC] shadow-xs">
+              <span class="text-[10px] font-bold text-[#14532D] uppercase block">Operating Profit</span>
+              <span id="outProfit" class="text-base sm:text-lg font-black text-[#228B45] block mt-1">—</span>
+              <span id="outMargin" class="text-[10px] text-emerald-800 font-semibold">Operating margin: —</span>
+              <span class="block text-[9px] text-slate-500 mt-1">Before EMI</span>
+              <span id="profitEstimateNotice" hidden class="text-[9px] text-amber-900 block mt-2"></span>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+              <span class="text-[10px] font-semibold text-slate-500 uppercase block">Break-even Sales</span>
+              <span id="outBreakEven" class="text-base sm:text-lg font-bold text-[#14532D] block mt-1">—</span>
+              <span id="outBreakEvenRevenue" class="block text-[10px] text-slate-600">Break-even revenue: —</span>
+              <span id="outBreakEvenWholeRevenue" class="block text-[9px] text-slate-500">Whole-unit revenue: —</span>
+              <span id="outPayback" class="block text-[9px] text-slate-500 mt-1">Investment payback: —</span>
+              <span id="breakEvenEstimateNotice" hidden class="text-[9px] text-amber-900 block mt-2"></span>
+            </div>
+          </div>
+
+          <!-- Cash Flow Breakdown Chart Simulation -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[#14532D]">Monthly Cash Inflow vs Outflow Matrix</h4>
+              <span class="text-[10px] bg-slate-100 px-2 py-0.5 rounded font-semibold text-slate-600">Backend Calculations</span>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-slate-600 font-medium">Monthly Collections (Revenue):</span>
+                  <span id="txtRevBar" class="font-bold text-[#14532D]">₹1,12,000</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-3.5">
+                  <div class="bg-[#228B45] h-3.5 rounded-full meter-width-100"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-slate-600 font-medium">Total Monthly Operating Expenses:</span>
+                  <span id="txtOpExBar" class="font-bold text-slate-700">—</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-3.5">
+                  <div id="barOpExWidth" class="bg-slate-400 h-3.5 rounded-full meter-width-63"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-slate-600 font-medium">Bank Term Loan EMI:</span>
+                  <span id="txtEMIBar" class="font-bold text-[#F4A340]">₹3,778</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-3.5">
+                  <div id="barEMIWidth" class="bg-[#F4A340] h-3.5 rounded-full meter-width-3"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-slate-600 font-medium">Operating Profit (before EMI):</span>
+                  <span id="txtProfitBar" class="font-bold text-emerald-700">—</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-3.5">
+                  <div id="barProfitWidth" class="bg-emerald-500 h-3.5 rounded-full meter-width-34"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <span class="text-[11px] text-slate-500">Estimates are for planning only and not guaranteed income.</span>
+              <button onclick="downloadReportPDF()" class="px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#228B45] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs">
+                <span class="material-symbols-outlined text-sm">download</span>
+                <span>Save as Manual Plan</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4" aria-labelledby="financialHistoryHeading">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div><h2 id="financialHistoryHeading" class="text-lg font-bold text-[#14532D]">Financial History</h2><p class="text-xs text-slate-600">Only calculations you explicitly save are listed here. Records are private to your account.</p></div>
+          <button id="financialHistoryRefresh" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#14532D]">Refresh history</button>
+        </div>
+        <p id="financialHistoryStatus" class="text-xs text-slate-600" role="status" aria-live="polite">Sign in to load your saved calculations.</p>
+        <div id="financialHistoryList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <div id="financialHistoryDetail" class="hidden border-t border-slate-100 pt-4" aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 5: GOVERNMENT SCHEMES ==================== -->
+  <div id="view-schemes" class="tab-view flex-1">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#228B45] bg-[#EAF5EC] px-2.5 py-0.5 rounded">
+            Government Scheme Discovery
+          </span>
+          <h1 class="text-2xl font-black text-[#14532D] mt-1">Government Schemes &amp; Capital Subsidies</h1>
+          <p class="text-xs text-slate-600">Government scheme information from the backend, with verification status shown for each record.</p>
+        </div>
+        <div class="p-2.5 bg-amber-50 border border-amber-200 text-amber-900 rounded-xl text-xs max-w-xs font-semibold flex items-center gap-2">
+          <span class="material-symbols-outlined text-amber-700">info</span>
+          <span>Recommendations are advisory. Confirm current terms and eligibility with the official authority.</span>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-end gap-3">
+        <label class="flex-1 text-xs font-semibold text-slate-700">Search scheme name on this page
+          <input id="schemeSearch" type="search" placeholder="Search this page" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal" autocomplete="off">
+        </label>
+        <label class="text-xs font-semibold text-slate-700">Verification status
+          <select id="schemeVerificationFilter" class="mt-1 w-full md:w-52 rounded-xl border border-slate-300 px-3 py-2 bg-white font-normal">
+            <option value="all">All statuses</option>
+            <option value="verified">Verified</option>
+            <option value="requires_verification">Requires verification</option>
+          </select>
+        </label>
+        <p id="schemePageSummary" class="text-xs text-slate-500 md:pb-2" aria-live="polite"></p>
+      </div>
+      <p class="text-[11px] text-slate-500 px-1">The schemes response does not provide category or state filter fields. Search and verification filters apply to the current loaded page.</p>
+
+      <div id="schemeListState" class="hidden bg-white p-5 rounded-2xl border border-slate-200 text-sm text-slate-600" role="status" aria-live="polite"></div>
+
+      <!-- Schemes Grid -->
+      <div class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 min-w-0 w-full" id="schemesCardsContainer">
+        <!-- Rendered by JS -->
+      </div>
+      <div id="schemePagination" class="hidden flex items-center justify-between gap-3">
+        <button id="schemePrevious" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 disabled:opacity-50">Previous</button>
+        <span id="schemePaginationLabel" class="text-xs text-slate-500" aria-live="polite"></span>
+        <button id="schemeNext" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 disabled:opacity-50">Next</button>
+      </div>
+
+      <section class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4" aria-labelledby="schemeRecommendationHeading">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#228B45] bg-[#EAF5EC] px-2.5 py-0.5 rounded">Advisory tool</span>
+          <h2 id="schemeRecommendationHeading" class="text-lg font-bold text-[#14532D] mt-2">Find potentially relevant schemes</h2>
+          <p class="text-xs text-slate-600 mt-1">A relevance match is not confirmation of eligibility or approval. Confirm current requirements with the official authority.</p>
+        </div>
+        <form id="schemeRecommendationForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <label class="text-xs font-semibold text-slate-700">Business category <span class="text-rose-600">*</span>
+            <input id="schemeBusinessCategory" type="text" minlength="2" maxlength="80" required placeholder="For example, food processing" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
+          </label>
+          <label class="text-xs font-semibold text-slate-700">State (optional)
+            <input id="schemeState" type="text" maxlength="80" placeholder="State or union territory" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
+          </label>
+          <label class="text-xs font-semibold text-slate-700">Environment (optional)
+            <select id="schemeEnvironment" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 bg-white font-normal">
+              <option value="">Not specified</option>
+              <option value="rural">Rural</option>
+              <option value="semi_urban">Semi-urban</option>
+              <option value="urban">Urban</option>
+            </select>
+          </label>
+          <label class="text-xs font-semibold text-slate-700">Project cost in ₹ (optional)
+            <input id="schemeProjectCost" type="number" min="0.01" step="0.01" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
+          </label>
+          <label class="text-xs font-semibold text-slate-700">Loan amount in ₹ (optional)
+            <input id="schemeLoanAmount" type="number" min="0.01" step="0.01" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
+          </label>
+          <label class="text-xs font-semibold text-slate-700">Applicant age (optional)
+            <input id="schemeApplicantAge" type="number" min="0" max="120" step="1" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
+          </label>
+          <label class="text-xs font-semibold text-slate-700">Annual income in ₹ (optional)
+            <input id="schemeAnnualIncome" type="number" min="0" step="0.01" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
+          </label>
+          <label class="text-xs font-semibold text-slate-700">Business sector (optional)
+            <select id="schemeBusinessSector" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 bg-white font-normal">
+              <option value="">Not specified</option><option value="manufacturing">Manufacturing</option><option value="services">Services</option><option value="trading">Trading</option><option value="agri_allied">Agri-allied</option>
+            </select>
+          </label>
+          <label class="text-xs font-semibold text-slate-700">Greenfield enterprise? (optional)
+            <select id="schemeGreenfield" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 bg-white font-normal">
+              <option value="">Not specified</option><option value="true">Yes</option><option value="false">No</option>
+            </select>
+          </label>
+          <fieldset class="md:col-span-2 text-xs text-slate-700">
+            <legend class="font-semibold mb-2">Beneficiary profile (optional)</legend>
+            <div class="flex flex-wrap gap-x-4 gap-y-2">
+              <label class="flex items-center gap-1.5"><input type="checkbox" name="schemeBeneficiary" value="individual"> Individual</label>
+              <label class="flex items-center gap-1.5"><input type="checkbox" name="schemeBeneficiary" value="woman"> Woman</label>
+              <label class="flex items-center gap-1.5"><input type="checkbox" name="schemeBeneficiary" value="sc_st"> SC/ST</label>
+              <label class="flex items-center gap-1.5"><input type="checkbox" name="schemeBeneficiary" value="self_help_group"> Self-help group</label>
+              <label class="flex items-center gap-1.5"><input type="checkbox" name="schemeBeneficiary" value="fpo"> FPO</label>
+              <label class="flex items-center gap-1.5"><input type="checkbox" name="schemeBeneficiary" value="cooperative"> Cooperative</label>
+              <label class="flex items-center gap-1.5"><input type="checkbox" name="schemeBeneficiary" value="micro_enterprise"> Micro-enterprise</label>
+              <label class="flex items-center gap-1.5"><input type="checkbox" name="schemeBeneficiary" value="rural_poor_household"> Rural poor household</label>
+            </div>
+          </fieldset>
+          <div class="md:col-span-2 lg:col-span-3 flex items-center gap-3">
+            <button id="schemeRecommendButton" type="submit" class="px-5 py-2.5 rounded-xl bg-[#228B45] hover:bg-[#14532D] text-white text-xs font-bold">Find matches</button>
+            <p id="schemeRecommendationState" class="text-xs text-slate-600" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div id="schemeRecommendationResults" class="space-y-3"></div>
+        <div class="flex justify-end">
+          <button id="schemeBackToDashboard" type="button" onclick="switchView('dashboard')" class="px-5 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#228B45] text-white text-xs font-bold transition-colors">
+            Back to Dashboard
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="schemeDetailModal" class="hidden fixed inset-0 z-50 bg-slate-950/50 p-4 sm:p-8 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="schemeDetailTitle">
+    <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-xl p-5 sm:p-7">
+      <div class="flex items-start justify-between gap-4">
+        <div><span id="schemeDetailStatus" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded"></span><h2 id="schemeDetailTitle" class="text-xl font-black text-[#14532D] mt-2"></h2></div>
+        <button id="schemeDetailClose" type="button" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold" aria-label="Close scheme details">Close</button>
+      </div>
+      <div id="schemeDetailContent" class="mt-5 text-sm text-slate-700 space-y-4"></div>
+    </div>
+  </div>
+
+  <section id="view-times" class="tab-view flex-1" aria-label="Udyam Times">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <p class="rounded-xl border border-emerald-100 bg-white p-4 text-sm text-slate-600" role="status">Udyam Times is loading. Reload this page if the edition does not appear.</p>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 6: AI BUSINESS ASSISTANT ==================== -->
+  <div id="view-assistant" class="tab-view flex-1">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs flex flex-col h-[680px] overflow-hidden">
+        <!-- Header -->
+        <div class="p-4 px-6 border-b border-slate-100 flex items-center justify-between bg-[#EAF5EC]/40">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#14532D] text-[#F4A340] flex items-center justify-center font-bold">
+              <span class="material-symbols-outlined">smart_toy</span>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-[#14532D]">Ask Udyam Setu AI</h2>
+              <p class="text-xs text-slate-500">Hyper-Local Rural Business &amp; Scheme Advisor</p>
+            </div>
+          </div>
+          <button onclick="clearAIChat()" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-rose-600 text-xs font-medium">
+            Clear Chat
+          </button>
+        </div>
+
+        <!-- Chat Stream -->
+        <div id="aiChatStreamUdyam" class="flex-1 p-6 overflow-y-auto space-y-4">
+          <!-- Initial AI message -->
+          <div class="flex gap-3 max-w-2xl mr-auto">
+            <div class="w-8 h-8 rounded-xl bg-[#14532D] text-[#F4A340] flex items-center justify-center shrink-0 text-xs">
+              <span class="material-symbols-outlined text-sm">smart_toy</span>
+            </div>
+            <div class="bg-[#F5F7F5] border border-slate-200 p-4 rounded-2xl rounded-tl-none text-xs text-[#26332B] leading-relaxed shadow-xs space-y-2">
+              <p><strong>Namaste!</strong> Ask the Udyam Setu assistant a business question.</p>
+              <p>Replies appear here only after the backend returns them. Guidance is informational and does not guarantee business results, scheme eligibility, or loan approval.</p>
+              <p class="font-semibold text-slate-700">Choose a suggested question or type your inquiry:</p>
+              <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200">
+                <button onclick="handleQuickAI(&#39;Which business can I start with ₹50,000?&#39;)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D]">
+                  Which business can I start with ₹50,000?
+                </button>
+                <button onclick="handleQuickAI(&#39;Suggest businesses suitable for my village.&#39;)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D]">
+                  Suggest businesses suitable for my village
+                </button>
+                <button onclick="handleQuickAI(&#39;How much investment is needed for a dairy business?&#39;)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D]">
+                  How much investment is needed for a dairy business?
+                </button>
+                <button onclick="handleQuickAI(&#39;How can I calculate my monthly profit?&#39;)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D]">
+                  How can I calculate my monthly profit?
+                </button>
+                <button onclick="handleQuickAI(&#39;Which government schemes may be relevant to my business?&#39;)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-[#EAF5EC] hover:text-[#14532D]">
+                  Which government schemes may be relevant to my business?
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Input Bar -->
+        <div class="p-4 border-t border-slate-100 bg-white flex gap-2">
+          <input type="text" id="aiInputBox" onkeydown="if(event.key===&#39;Enter&#39;){event.preventDefault();submitAIChat()}" placeholder="Ask in simple English or हिंदी (e.g. &#39;How should I plan a village dairy?&#39;)..." aria-label="Ask the AI assistant" class="flex-1 text-xs rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#228B45]">
+          <button id="aiSendButton" type="button" onclick="submitAIChat()" class="px-5 py-2.5 rounded-xl bg-[#228B45] hover:bg-[#14532D] text-white font-bold text-xs flex items-center gap-1.5 transition-colors">
+            <span>Ask</span>
+            <span class="material-symbols-outlined text-sm">send</span>
+          </button>
+        </div>
+        <div id="aiChatStatus" role="status" aria-live="polite" class="px-4 pb-3 text-xs text-slate-600"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 7: MY BUSINESS PLANS ==================== -->
+  <div id="view-plans" class="tab-view flex-1">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#228B45] bg-[#EAF5EC] px-2.5 py-0.5 rounded">
+            DPR Repository
+          </span>
+          <h1 class="text-2xl font-black text-[#14532D] mt-1">My Saved Business Plans</h1>
+          <p class="text-xs text-slate-600">Review, update, and export your saved business plan data.</p>
+        </div>
+        <button onclick="switchView(&#39;planner&#39;)" class="px-4 py-2.5 rounded-xl bg-[#228B45] hover:bg-[#14532D] text-white text-xs font-bold flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-sm">add_circle</span>
+          <span>Create New Business Plan</span>
+        </button>
+      </div>
+
+      <div id="plansCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 8: USER PROFILE ==================== -->
+  <div id="view-profile" class="tab-view flex-1">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div id="authPanel" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-[#228B45] bg-[#EAF5EC] px-2.5 py-0.5 rounded">
+          Account
+        </span>
+        <h1 class="text-2xl font-black text-[#14532D] mt-1">Sign in or create an account</h1>
+        <p class="text-xs text-slate-600">Your profile uses the account details saved by Udyam Setu.</p>
+        <div id="authLoggedOut">
+          <div class="mt-5 flex gap-2 border-b border-slate-100" role="tablist" aria-label="Account access">
+            <button id="authLoginTab" type="button" onclick="setAuthMode('login')" class="px-3 py-2 text-xs font-bold text-[#14532D] border-b-2 border-[#228B45]">Sign in</button>
+            <button id="authRegisterTab" type="button" onclick="setAuthMode('register')" class="px-3 py-2 text-xs font-semibold text-slate-500">Create account</button>
+          </div>
+          <form id="authLoginForm" onsubmit="submitLogin(event)" class="mt-4 space-y-3 text-xs">
+            <label class="block font-semibold text-slate-700">Email address
+              <input id="loginEmail" type="email" autocomplete="username" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2">
+            </label>
+            <label class="block font-semibold text-slate-700">Password
+              <input id="loginPassword" type="password" autocomplete="current-password" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2">
+            </label>
+            <button id="loginSubmit" type="submit" class="px-5 py-2.5 rounded-xl bg-[#228B45] hover:bg-[#14532D] text-white font-bold">Sign in</button>
+          </form>
+          <form id="authRegisterForm" onsubmit="submitRegistration(event)" class="hidden mt-4 space-y-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="block font-semibold text-slate-700">Full name
+                <input id="registerFullName" type="text" minlength="2" maxlength="120" autocomplete="name" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2">
+              </label>
+              <label class="block font-semibold text-slate-700">Email address
+                <input id="registerEmail" type="email" maxlength="320" autocomplete="email" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2">
+              </label>
+              <label class="block font-semibold text-slate-700">Indian phone number
+                <input id="registerPhone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2">
+              </label>
+              <label class="block font-semibold text-slate-700">Preferred language
+                <select id="registerLanguage" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 bg-white">
+                  <option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="mr">मराठी</option>
+                </select>
+              </label>
+            </div>
+            <label class="block font-semibold text-slate-700">Password
+              <input id="registerPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2">
+              <span class="block mt-1 font-normal text-slate-500">Use 8–128 characters with at least three of: lowercase, uppercase, number, symbol.</span>
+            </label>
+            <button id="registerSubmit" type="submit" class="px-5 py-2.5 rounded-xl bg-[#228B45] hover:bg-[#14532D] text-white font-bold">Create account</button>
+          </form>
+        </div>
+        <div id="authLoggedIn" class="hidden mt-5">
+          <div class="flex items-start justify-between gap-3">
+            <div><h2 class="text-lg font-bold text-[#14532D]" id="profileHeading">Your account</h2><p class="text-xs text-slate-500" id="profileEmailDisplay"></p></div>
+            <button type="button" onclick="logoutAuth()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-50">Log out</button>
+          </div>
+          <form id="accountProfileForm" onsubmit="saveProfileForm(event)" class="mt-5 space-y-4 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="block font-semibold text-slate-700">Full name
+                <input type="text" id="pFullName" minlength="2" maxlength="120" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-bold">
+              </label>
+              <label class="block font-semibold text-slate-700">Email address (cannot be changed here)
+                <input type="email" id="pEmail" readonly class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-slate-600">
+              </label>
+              <label class="block font-semibold text-slate-700">Indian phone number
+                <input type="tel" id="pMobile" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2">
+              </label>
+              <label class="block font-semibold text-slate-700">Preferred language
+                <select id="profileLanguage" onchange="saveProfileLanguage(this.value)" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 bg-white">
+                  <option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="mr">मराठी</option>
+                </select>
+              </label>
+            </div>
+            <div class="pt-4 flex justify-end">
+              <button id="profileSaveButton" type="submit" class="px-6 py-2.5 rounded-xl bg-[#228B45] hover:bg-[#14532D] text-white font-bold text-xs shadow-xs">Save account profile</button>
+            </div>
+          </form>
+          <div class="mt-6 pt-5 border-t border-slate-100">
+            <h3 class="text-sm font-bold text-[#14532D]">Change password</h3>
+            <p class="mt-1 text-xs text-slate-600">Your password is sent only to the authenticated backend and is never displayed after submission.</p>
+            <form id="changePasswordForm" onsubmit="changeAccountPassword(event)" class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <label class="block font-semibold text-slate-700 sm:col-span-2">Current password
+                <input id="currentPassword" type="password" autocomplete="current-password" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2">
+              </label>
+              <label class="block font-semibold text-slate-700">New password
+                <input id="newPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2">
+              </label>
+              <label class="block font-semibold text-slate-700">Confirm new password
+                <input id="confirmNewPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2">
+              </label>
+              <div class="sm:col-span-2 flex items-center justify-between gap-3">
+                <p id="passwordStatus" class="text-xs text-slate-600" role="status" aria-live="polite"></p>
+                <button id="passwordChangeButton" type="submit" class="px-5 py-2.5 rounded-xl border border-[#228B45] text-[#14532D] hover:bg-[#EAF5EC] font-bold">Update password</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <p id="authStatus" class="mt-4 text-xs text-slate-600" role="status" aria-live="polite"></p>
+        <button id="profileRetryButton" type="button" hidden onclick="loadAccountProfile()" class="mt-2 text-xs font-bold text-[#228B45] underline">Retry profile load</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 9: HELP & SUPPORT ==================== -->
+  <div id="view-support" class="tab-view flex-1">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-[#228B45] bg-[#EAF5EC] px-2.5 py-0.5 rounded">
+          Citizen Help Desk
+        </span>
+        <h1 class="text-2xl font-black text-[#14532D] mt-1">Frequently Asked Questions &amp; Platform Usage Guide</h1>
+        <p class="text-xs text-slate-600 mt-1">Common business planning, banking subsidy and platform usage questions.</p>
+
+        <div class="mt-6 space-y-4 text-xs">
+          <div class="p-4 rounded-xl bg-[#F5F7F5] border border-slate-200">
+            <h4 class="font-bold text-[#14532D] text-sm mb-1">Q: Does Udyam Setu charge any fees for generating business plans?</h4>
+            <p class="text-slate-700">A: No. Udyam Setu is a 100% free educational and public-welfare advisory tool designed specifically for rural micro-entrepreneurs.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#F5F7F5] border border-slate-200">
+            <h4 class="font-bold text-[#14532D] text-sm mb-1">Q: How is the government subsidy for PMEGP calculated?</h4>
+            <p class="text-slate-700">A: Under the Prime Minister’s Employment Generation Programme (PMEGP), eligible rural beneficiaries receive a 25% margin money subsidy (General category) or 35% (Special category: SC/ST/OBC/Women/Minority).</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#F5F7F5] border border-slate-200">
+            <h4 class="font-bold text-[#14532D] text-sm mb-1">Q: Are the profit figures guaranteed?</h4>
+            <p class="text-slate-700">A: No. All numbers are realistic computerized feasibility estimates based on regional averages and raw material indices. Actual profits vary with season, weather, local mandi prices, and enterprise management.</p>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="mt-8 pt-6 border-t border-slate-100">
+          <h3 class="text-sm font-bold text-[#14532D] mb-1">Project Support</h3>
+          <p class="text-xs text-slate-600 mb-3">Submit a ticket to receive a reference number and track responses in your account. Attachments are not accepted.</p>
+          <form id="supportTicketForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <label class="font-semibold text-slate-700">Subject
+              <input id="supportSubject" type="text" required minlength="3" maxlength="160" autocomplete="off" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal">
+            </label>
+            <label class="font-semibold text-slate-700">Category
+              <select id="supportCategory" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 bg-white font-normal">
+                <option value="account_login">Account and Login</option><option value="business_recommendations">Business Recommendations</option><option value="government_schemes">Government Schemes</option><option value="financial_planner">Financial Planner</option><option value="technical_problems">Technical Problems</option><option value="other">Other</option>
+              </select>
+            </label>
+            <label class="font-semibold text-slate-700">Priority
+              <select id="supportPriority" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 bg-white font-normal"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+            </label>
+            <label class="sm:col-span-2 font-semibold text-slate-700">Description
+              <textarea id="supportDescription" rows="4" required minlength="10" maxlength="5000" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal" placeholder="Describe your question or difficulty..."></textarea>
+            </label>
+            <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
+              <button id="supportSubmit" type="submit" class="px-5 py-2.5 rounded-xl bg-[#14532D] text-white font-bold">Submit Support Ticket</button>
+              <p id="supportStatus" class="text-xs text-slate-600" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-slate-100 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div><h3 class="text-sm font-bold text-[#14532D]">My Support Tickets</h3><p class="text-xs text-slate-600">Ticket status is updated by support staff.</p></div>
+            <div class="flex gap-2"><input id="supportTicketSearch" maxlength="32" placeholder="Search reference" class="rounded-xl border border-slate-300 px-3 py-2 text-xs"><button id="supportTicketRefresh" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#14532D]">Refresh</button></div>
+          </div>
+          <p id="supportListStatus" class="text-xs text-slate-600" role="status" aria-live="polite">Sign in to view your support tickets.</p>
+          <div id="supportTicketList" class="space-y-2"></div>
+          <div id="supportTicketDetail" class="hidden mt-3 border-t border-slate-100 pt-4"></div>
+        </div>
+
+        <section id="supportAdminPanel" class="hidden mt-8 pt-6 border-t border-slate-100 space-y-3" aria-labelledby="supportAdminHeading">
+          <h3 id="supportAdminHeading" class="text-sm font-bold text-[#14532D]">Administrator Ticket Management</h3>
+          <div class="flex flex-wrap gap-2"><input id="supportAdminSearch" maxlength="160" placeholder="Search reference or subject" class="rounded-xl border border-slate-300 px-3 py-2 text-xs"><select id="supportAdminStatusFilter" class="rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white"><option value="">All statuses</option><option value="open">Open</option><option value="in_progress">In Progress</option><option value="waiting_for_user">Waiting for User</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select><select id="supportAdminCategoryFilter" class="rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white"><option value="">All categories</option><option value="account_login">Account and Login</option><option value="business_recommendations">Business Recommendations</option><option value="government_schemes">Government Schemes</option><option value="financial_planner">Financial Planner</option><option value="technical_problems">Technical Problems</option><option value="other">Other</option></select><select id="supportAdminPriorityFilter" class="rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white"><option value="">All priorities</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select><button id="supportAdminRefresh" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#14532D]">Load tickets</button></div>
+          <p id="supportAdminStatus" class="text-xs text-slate-600" role="status" aria-live="polite"></p><div id="supportAdminTicketList" class="space-y-3"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTAL FOOTER (Clean & Public-Service-Oriented) -->
+  <footer class="bg-[#14532D] text-emerald-100 pt-12 pb-8 border-t-4 border-[#228B45] text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-emerald-800/80">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-[#F4A340] text-slate-950 font-black flex items-center justify-center text-sm">
+              US
+            </div>
+            <span class="text-base font-bold text-white tracking-tight">UDYAM SETU</span>
+          </div>
+          <p class="text-[11px] text-emerald-200 leading-relaxed">
+            AI-Driven Hyper-Local Business Advisory and Financial Structuring Assistant for Rural Micro-Entrepreneurs.
+          </p>
+          <span class="inline-block bg-[#0b331b] text-emerald-300 text-[10px] px-2.5 py-1 rounded font-semibold">
+            Independent BTech Capstone Project
+          </span>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-3 uppercase tracking-wider text-[11px]">Core Modules</h4>
+          <ul class="space-y-2 text-[11px]">
+            <li><button onclick="switchView(&#39;recommendations&#39;)" class="hover:text-white">Business Opportunities</button></li>
+            <li><button onclick="switchView(&#39;planner&#39;)" class="hover:text-white">Financial Planner &amp; EMI</button></li>
+            <li><button onclick="switchView(&#39;schemes&#39;)" class="hover:text-white">Government Schemes Directory</button></li>
+            <li><button onclick="switchView(&#39;assistant&#39;)" class="hover:text-white">AI Business Advisor</button></li>
+            <li><button onclick="switchView(&#39;plans&#39;)" class="hover:text-white">Saved Business Plans</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-3 uppercase tracking-wider text-[11px]">Official Scheme Links</h4>
+          <ul class="space-y-2 text-[11px]">
+            <li><a href="https://kviconline.gov.in" target="_blank" class="hover:text-white flex items-center gap-1">PMEGP Portal ↗</a></li>
+            <li><a href="https://www.mudra.org.in" target="_blank" class="hover:text-white flex items-center gap-1">PM Mudra Yojana ↗</a></li>
+            <li><a href="https://pmfme.mofpi.gov.in" target="_blank" class="hover:text-white flex items-center gap-1">PMFME Food Scheme ↗</a></li>
+            <li><a href="https://pmvishwakarma.gov.in" target="_blank" class="hover:text-white flex items-center gap-1">PM Vishwakarma ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-3 uppercase tracking-wider text-[11px]">Statutory Disclaimer</h4>
+          <p class="text-[10px] text-emerald-300 leading-relaxed">
+            Udyam Setu is an independent academic software prototype. It is NOT affiliated with or operated by the Government of India or state governments. All scheme data and financial models are provided for informational and demonstration purposes.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] text-emerald-300">
+        <p>© 2026 Udyam Setu Project. Built for Bharat&#39;s Micro-Entrepreneurs.</p>
+        <div class="flex gap-4">
+          <a href="#privacy" onclick="alert(&#39;Privacy Policy: No sensitive financial or Aadhaar data is collected.&#39;); return false;" class="hover:text-white">Privacy Policy</a>
+          <a href="#terms" onclick="alert(&#39;Terms: Educational prototype for rural advisory.&#39;); return false;" class="hover:text-white">Terms of Use</a>
+          <a href="#contact" onclick="switchView(&#39;support&#39;); return false;" class="hover:text-white">Contact Desk</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CLIENT INTERACTION JAVASCRIPT ==================== -->
+  <script data-stitch-original-script="8628f153a8c2e247===../../images/oil_processing.jpg|||11b16409eaf19ece===../../images/cat_dairy_farming.jpg|||d0721ad34eab50a8===../../images/cat_digital_services.jpg|||72a44cb32c9e881f===../../images/cat_agriculture.jpg|||f9d5ca1063bac39e===../../images/cat_manufacturing.jpg|||37b765c72e6d0cff===../../images/cat_handicrafts.jpg|||9637bf5c290d7e75===../../images/cat_rural_services.jpg|||3c6a6df7324b7d60===../../images/cat_retail_shop.jpg|||e5977994dbc82776===../../images/cat_poultry.jpg|||94cdc52963497725===../../images/cat_tourism.jpg|||3193a4c95fe289d7===../../images/fallback_business.jpg">
+    // Live catalog records are supplied by frontend/business-discovery.js.
+    const udyamBusinesses = [];
+
+    // Saved plans
+    let savedPlans = [];
+
+    function handleImageError(img) {
+      if (!img || img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = 'true';
+      img.onerror = null;
+      const fallback = document.createElement('div');
+      fallback.className = `${img.className.replace(/\bobject-cover\b/g, '')} flex items-center justify-center bg-[#EAF5EC] text-[#14532D]`;
+      fallback.setAttribute('role', 'img');
+      fallback.setAttribute('aria-label', `${img.alt || 'Illustrative'} image unavailable`);
+      fallback.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">image_not_supported</span>';
+      img.replaceWith(fallback);
+    }
+
+    function handleCatalogImageError(img) {
+      if (!img || img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = 'true';
+      const fallback = document.createElement('div');
+      fallback.className = 'w-full h-full flex items-center justify-center text-[#228B45] bg-[#EAF5EC]';
+      fallback.setAttribute('role', 'img');
+      fallback.setAttribute('aria-label', `${img.alt || 'Business'} image unavailable`);
+      fallback.innerHTML = '<span class="material-symbols-outlined text-4xl">image_not_supported</span>';
+      img.replaceWith(fallback);
+    }
+
+    function formatINR(val) {
+      return '₹' + new Intl.NumberFormat('en-IN').format(val);
+    }
+
+    // Tab switcher
+    function switchView(viewName) {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+
+      const targetView = document.getElementById('view-' + viewName);
+      const targetNav = document.getElementById('nav-' + viewName);
+
+      if (targetView) targetView.classList.add('active');
+      if (targetNav) targetNav.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (viewName === 'recommendations') loadBusinessDiscoveryData();
+      if (viewName === 'schemes') window.loadSchemes?.();
+      if (viewName === 'plans') renderPlans();
+      if (viewName === 'dashboard') renderDashboardCards();
+    }
+
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById('mobileNavDrawer');
+      const icon = document.getElementById('mobileMenuIcon');
+      if (!drawer) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !shouldOpen);
+      if (icon) icon.innerText = shouldOpen ? 'close' : 'menu';
+    }
+
+    function filterByCategory(cat) {
+      switchView('recommendations');
+      const sel = document.getElementById('recCatSelect');
+      if (sel) {
+        sel.value = cat;
+        applyRecFilters();
+      }
+    }
+
+    function escapeDashboardHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+    }
+
+    function dashboardMoneyRange(minimum, maximum) {
+      const hasMin = minimum !== null && minimum !== undefined && Number.isFinite(Number(minimum));
+      const hasMax = maximum !== null && maximum !== undefined && Number.isFinite(Number(maximum));
+      if (!hasMin && !hasMax) return 'Not provided';
+      if (!hasMin) return `Up to ${formatINR(Number(maximum))}`;
+      if (!hasMax) return `From ${formatINR(Number(minimum))}`;
+      if (Number(minimum) === Number(maximum)) return formatINR(Number(minimum));
+      return `${formatINR(Number(minimum))} – ${formatINR(Number(maximum))}`;
+    }
+
+    // Render current records from the live business catalog.
+    function renderDashboardCards() {
+      const container = document.getElementById('dashboardBizCards');
+      if (!container) return;
+      const catalogState = window.getBusinessDiscoveryState?.()?.catalogStatus || 'loading';
+      if (catalogState === 'loading' || catalogState === 'idle') {
+        container.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-600" role="status">Loading business catalog…</div>';
+        return;
+      }
+      if (catalogState === 'error') {
+        container.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-rose-200 p-6 text-center text-xs text-rose-700" role="alert">Business catalog could not be loaded. <button type="button" onclick="loadBusinessDiscoveryData(true)" class="ml-2 font-bold underline">Retry</button></div>';
+        return;
+      }
+      const businesses = Array.isArray(window.udyamBusinesses) ? window.udyamBusinesses.slice(0, 3) : [];
+      if (!businesses.length) {
+        container.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-600" role="status">No business catalog records are available.</div>';
+        return;
+      }
+      container.innerHTML = businesses.map(b => `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow">
+          <div>
+            <div class="h-56 sm:h-[260px] w-full overflow-hidden rounded-t-2xl bg-[#EAF5EC]">
+              ${b.image ? `<img src="${escapeDashboardHtml(b.image)}" alt="${escapeDashboardHtml(b.imageAlt)}" loading="lazy" decoding="async" data-catalog-image-fallback class="w-full h-full object-cover"/>` : '<div class="w-full h-full flex items-center justify-center text-[#228B45]"><span class="material-symbols-outlined text-4xl">storefront</span></div>'}
+            </div>
+            <div class="p-5 pb-0">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-[#EAF5EC] text-[#14532D]">${escapeDashboardHtml(b.category)}</span>
+                <span class="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">${escapeDashboardHtml(b.difficulty)}</span>
+              </div>
+              <h4 class="text-base font-bold text-[#14532D] mb-1.5">${escapeDashboardHtml(b.name)}</h4>
+              <p class="text-xs text-slate-600 line-clamp-2 mb-4 leading-relaxed">${escapeDashboardHtml(b.desc || 'Description not provided')}</p>
+              <div class="grid grid-cols-2 gap-2 p-3 bg-[#F5F7F5] rounded-xl text-xs mb-3">
+                <div><span class="text-slate-500 block text-[10px]">Investment range</span><span class="font-bold text-slate-900">${dashboardMoneyRange(b.investmentMin, b.investmentMax)}</span></div>
+                <div><span class="text-slate-500 block text-[10px]">Expected monthly profit range</span><span class="font-bold text-[#228B45]">${dashboardMoneyRange(b.profitMin, b.profitMax)}</span></div>
+              </div>
+              <p class="text-[10px] text-slate-500 mb-3">Catalog estimates only; actual results may differ.</p>
+            </div>
+          </div>
+          <div class="px-5 py-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-slate-500">${b.skills?.length ? `${escapeDashboardHtml(b.skills.length)} listed skills` : 'Skills not provided'}</span>
+            <button onclick="switchView('recommendations')" class="text-xs font-bold text-[#228B45] hover:text-[#14532D]">Explore catalog →</button>
+          </div>
+        </div>`).join('');
+    }
+    window.renderDashboardCards = renderDashboardCards;
+
+    // Render Recommendations
+    function renderRecommendations(items) {
+      const container = document.getElementById('recCardsGrid');
+      if (!container) return;
+      container.innerHTML = items.map(b => `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow">
+          <div>
+            <div class="h-56 sm:h-[260px] w-full overflow-hidden rounded-t-2xl bg-[#EAF5EC]">
+              <img src="${escapeDashboardHtml(b.image)}" alt="${escapeDashboardHtml(b.imageAlt)}" loading="lazy" decoding="async" data-catalog-image-fallback class="w-full h-full object-cover"/>
+            </div>
+            <div class="p-5 pb-0">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-[#EAF5EC] text-[#14532D]">${b.category}</span>
+                <span class="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">${b.difficulty}</span>
+              </div>
+              <h3 class="text-base font-bold text-[#14532D] mb-1 leading-snug">${b.name}</h3>
+              <p class="text-xs text-slate-600 line-clamp-3 mb-4 leading-relaxed">${b.desc}</p>
+              
+              <div class="grid grid-cols-2 gap-2 p-3 bg-[#F5F7F5] rounded-xl text-xs mb-4">
+                <div>
+                  <span class="text-slate-500 block text-[10px]">CapEx Investment</span>
+                  <span class="font-bold text-slate-900 text-sm">${formatINR(b.investment)}</span>
+                </div>
+                <div>
+                  <span class="text-slate-500 block text-[10px]">Monthly Net Profit</span>
+                  <span class="font-bold text-[#228B45] text-sm">${formatINR(b.profit)}</span>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Key Skills:</span>
+                <div class="flex flex-wrap gap-1">
+                  ${b.skills.map(s => `<span class="text-[10px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-medium">${s}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-5 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <span class="text-xs text-slate-500">Margin: <strong class="text-[#228B45]">${b.margin}%</strong></span>
+            <button data-load-planner data-business-name="${escapeDashboardHtml(b.name)}" data-business-category="${escapeDashboardHtml(b.category)}" data-capex="${Number(b.investment) || 0}" data-opex="${Number(b.expenses) || 0}" data-revenue="${Number(b.revenue) || 0}" class="px-3.5 py-1.5 rounded-xl bg-[#228B45] hover:bg-[#14532D] text-white text-xs font-bold">
+              Plan Finances →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function applyRecFilters() {
+      const cat = document.getElementById('recCatSelect').value;
+      const q = document.getElementById('recSearchInput').value.toLowerCase();
+      const sort = document.getElementById('recSortSelect').value;
+
+      let filtered = udyamBusinesses.filter(b => {
+        const matchesCat = (cat === 'All' || b.category === cat);
+        const matchesQ = b.name.toLowerCase().includes(q) || b.desc.toLowerCase().includes(q) || b.skills.some(s => s.toLowerCase().includes(q));
+        return matchesCat && matchesQ;
+      });
+
+      if (sort === 'investment-asc') filtered.sort((a,b) => a.investment - b.investment);
+      else filtered.sort((a,b) => b.profit - a.profit);
+
+      renderRecommendations(filtered);
+    }
+
+    // Render Plans
+    function renderPlans() {
+      if (typeof window.loadBusinessPlans === 'function') window.loadBusinessPlans();
+    }
+
+    function deletePlan(id) {
+      if (typeof window.deleteBusinessPlan === 'function') window.deleteBusinessPlan(id);
+    }
+
+    // Load idea into financial planner
+    function loadIntoPlanner(name, category, capex, opex, revenue) {
+      document.getElementById('inpBizName').value = name;
+      document.getElementById('inpBizCat').value = category;
+      document.getElementById('inpCapEx').value = capex;
+      document.getElementById('inpOpEx').value = opex;
+      document.getElementById('inpRevenue').value = revenue;
+      switchView('planner');
+      runFinancialModel();
+    }
+
+    // Mathematical Financial calculation & EMI
+    function runFinancialModel() {
+      const capex = Number(document.getElementById('inpCapEx').value);
+      const equity = Number(document.getElementById('inpEquity').value);
+      const rate = Number(document.getElementById('inpInterestRate').value);
+      const tenure = Number(document.getElementById('inpTenure').value);
+      const opex = Number(document.getElementById('inpOpEx').value);
+      const revenue = Number(document.getElementById('inpRevenue').value);
+
+      document.getElementById('lblCapEx').innerText = formatINR(capex);
+      document.getElementById('lblEquity').innerText = formatINR(equity);
+
+      const loan = Math.max(0, capex - equity);
+      document.getElementById('outLoan').innerText = formatINR(loan);
+
+      // Correct Standard EMI formula
+      let emi = 0;
+      if (loan > 0 && tenure > 0) {
+        const r = (rate / 12) / 100;
+        const n = tenure * 12;
+        emi = Math.round((loan * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
+      }
+      document.getElementById('outEMI').innerText = formatINR(emi);
+
+      const totalMonthlyExpenses = opex + emi;
+      const netProfit = revenue - totalMonthlyExpenses;
+      document.getElementById('outProfit').innerText = formatINR(netProfit);
+
+      const margin = revenue > 0 ? ((netProfit / revenue) * 100).toFixed(1) : 0;
+      document.getElementById('outMargin').innerText = margin + '% Margin';
+
+      let breakEven = 0;
+      const monthlySurplus = revenue - opex;
+      if (monthlySurplus > 0) {
+        breakEven = Math.ceil(capex / monthlySurplus);
+      }
+      document.getElementById('outBreakEven').innerText = '~' + breakEven + ' Months';
+
+      // Bar Chart simulation
+      document.getElementById('txtRevBar').innerText = formatINR(revenue);
+      document.getElementById('txtOpExBar').innerText = formatINR(opex);
+      document.getElementById('txtEMIBar').innerText = formatINR(emi);
+      document.getElementById('txtProfitBar').innerText = formatINR(netProfit);
+
+      if (revenue > 0) {
+        setMeterWidth(document.getElementById('barOpExWidth'), Math.min(100, (opex / revenue) * 100));
+        setMeterWidth(document.getElementById('barEMIWidth'), Math.min(100, (emi / revenue) * 100));
+        setMeterWidth(document.getElementById('barProfitWidth'), Math.max(0, Math.min(100, (netProfit / revenue) * 100)));
+      }
+    }
+
+    function setMeterWidth(element, value) {
+      if (!element) return;
+      const percentage = Math.round(Math.max(0, Math.min(100, Number(value) || 0)));
+      for (const name of element.classList) {
+        if (/^meter-width-\d+$/.test(name)) element.classList.remove(name);
+      }
+      element.classList.add(`meter-width-${percentage}`);
+    }
+    window.setMeterWidth = setMeterWidth;
+
+    function saveCurrentPlan() {
+      if (typeof window.saveCurrentPlanToBackend === 'function') window.saveCurrentPlanToBackend();
+      else switchView('plans');
+    }
+
+    function downloadReportPDF() {
+      saveCurrentPlan();
+    }
+
+    // Save profile form
+    function saveProfileForm(e) {
+      e.preventDefault();
+      if (typeof window.saveAccountProfile === 'function') window.saveAccountProfile();
+    }
+
+    // Accessibility font resizer
+    let currentFontSize = 14;
+    function changeFontSize(direction) {
+      if (direction === 0) currentFontSize = 14;
+      else currentFontSize = Math.max(12, Math.min(24, currentFontSize + direction));
+      for (const name of document.body.classList) {
+        if (/^user-text-size-\d+$/.test(name)) document.body.classList.remove(name);
+      }
+      document.body.classList.add(`user-text-size-${currentFontSize}`);
+    }
+
+    // Complete Multilingual Dictionaries (English, Hindi, Urdu, Marathi)
+    const translations = {
+      en: {
+        dir: 'ltr',
+        tagline: 'Bridging Rural Ideas with Business Opportunities',
+        help: 'Help & Support',
+        nav: {
+          home: 'Home',
+          dashboard: 'Dashboard',
+          recommendations: 'Opportunities',
+          planner: 'Financial Planner',
+          schemes: 'Schemes',
+          assistant: 'AI Assistant',
+          plans: 'My Plans',
+          support: 'Support'
+        },
+        hero: {
+          badge: 'Serving 6.4 Lakh Villages Across Rural India',
+          title: 'Turn Your Business Idea into a <span class="text-[#228B45]">Successful Enterprise</span>',
+          desc: 'Discover verified business opportunities tailored for your tehsil, estimate startup investments and profit margins, explore eligible government subsidies, and receive intelligent AI guidance.',
+          explore: 'Explore Business Ideas',
+          startPlan: 'Start Your Business Plan'
+        },
+        dash: {
+          badge: 'Beneficiary Dashboard Active',
+          welcome: 'Welcome to Udyam Setu',
+          sub: 'Your digital companion for starting and managing a rural business.',
+          editProfile: 'Edit Profile',
+          newPlan: 'New Business Plan',
+          noticeHead: 'Official Portal Notice Board (Sample Demonstration Updates):',
+          recHead: 'Recommended Business Opportunities',
+          recSub: 'Vetted micro-enterprises matched to your Sanwer (Indore) profile',
+          viewAll: 'View All Recommendations →'
+        },
+        ai: {
+          greeting: 'Namaste! I am your <strong>Udyam Setu AI Advisor</strong>.<br><br>I can help you evaluate village business ventures, calculate investment and profits, find government subsidy programs, and draft bank-ready project proposals.',
+          askPlaceholder: 'Ask in simple English or हिंदी (e.g. What is the profit margin for a mini oil expeller?)...'
+        }
+      },
+      hi: {
+        dir: 'ltr',
+        tagline: 'ग्रामीण विचारों को व्यावसायिक अवसरों से जोड़ना',
+        help: 'सहायता और संपर्क',
+        nav: {
+          home: 'मुख्य पृष्ठ',
+          dashboard: 'पोर्टल डैशबोर्ड',
+          recommendations: 'व्यावसायिक अवसर',
+          planner: 'वित्तीय योजना व ईएमआई',
+          schemes: 'सरकारी योजनाएं',
+          assistant: 'एआई सहायक',
+          plans: 'मेरी व्यावसायिक योजनाएं',
+          support: 'संपर्क व प्रश्नोत्तरी'
+        },
+        hero: {
+          badge: 'ग्रामीण भारत के 6.4 लाख गांवों के लिए समर्पित',
+          title: 'अपने ग्रामीण व्यवसाय विचार को <span class="text-[#228B45]">सफल उद्यम</span> में बदलें',
+          desc: 'अपनी तहसील के अनुसार सत्यापित व्यावसायिक अवसरों की खोज करें, लागत और लाभ का सटीक अनुमान लगाएं, सरकारी अनुदान की जानकारी प्राप्त करें और एआई मार्गदर्शन पाएं।',
+          explore: 'व्यापार अवसर देखें',
+          startPlan: 'व्यवसाय योजना बनाएं'
+        },
+        dash: {
+          badge: 'लाभार्थी डैशबोर्ड सक्रिय',
+          welcome: 'उद्यम सेतु में आपका स्वागत है',
+          sub: 'ग्रामीण व्यवसाय शुरू करने और प्रबंधित करने के लिए आपका डिजिटल साथी।',
+          editProfile: 'प्रोफ़ाइल बदलें',
+          newPlan: 'नई व्यापार योजना',
+          noticeHead: 'आधिकारिक पोर्टल सूचना पट्ट (नवीनतम अपडेट):',
+          recHead: 'अनुशंसित व्यावसायिक अवसर',
+          recSub: 'आपके सांवेर (इंदौर) प्रोफ़ाइल के अनुसार अनुकूलित उद्यम',
+          viewAll: 'सभी 12 अवसर देखें →'
+        },
+        ai: {
+          greeting: 'नमस्ते रामेश्वर शर्मा जी! मैं आपका <strong>उद्यम सेतु एआई सलाहकार</strong> हूं।<br><br>मैं आपको ग्रामीण व्यवसाय चयन, मशीनरी लागत, बैंक ऋण ईएमआई और पीएमईजीपी सब्सिडी प्राप्त करने में मदद कर सकता हूं।',
+          askPlaceholder: 'सरल हिंदी में प्रश्न पूछें (जैसे: दाल मिल शुरू करने में कितना खर्च आएगा?)...'
+        }
+      },
+      ur: {
+        dir: 'rtl',
+        tagline: 'دیہی خیالات کو کاروباری مواقع سے جوڑنا',
+        help: 'مدد اور رابطہ',
+        nav: {
+          home: 'ہوم پیج',
+          dashboard: 'پورٹل ڈیش بورڈ',
+          recommendations: 'کاروباری مواقع',
+          planner: 'مالیاتی منصوبہ اور ای ایم آئی',
+          schemes: 'سرکاری اسکیمیں',
+          assistant: 'اے آئی مشیر',
+          plans: 'میرے کاروباری منصوبے',
+          support: 'رابطہ اور سوالات'
+        },
+        hero: {
+          badge: 'دیہی بھارت کے 6.4 لاکھ دیہاتوں کی خدمت میں',
+          title: 'اپنے دیہی کاروباری خیال کو <span class="text-[#228B45]">کامیاب کاروبار</span> میں بدلیں',
+          desc: 'اپنی تحصیل کے مطابق کاروباری مواقع تلاش کریں، لاگت اور منافع کا تخمینہ لگائیں، سرکاری سبسڈی حاصل کریں اور اے آئی سے رہنمائی حاصل کریں۔',
+          explore: 'کاروباری مواقع دیکھیں',
+          startPlan: 'کاروباری منصوبہ بنائیں'
+        },
+        dash: {
+          badge: 'صارف ڈیش بورڈ فعال',
+          welcome: 'ادیم سیتو میں خوش آمدید',
+          sub: 'دیہی کاروبار شروع کرنے اور چلانے کے لیے آپ کا ڈیجیٹل ساتھی۔',
+          editProfile: 'پروفائل میں ترمیم',
+          newPlan: 'نیا کاروباری منصوبہ',
+          noticeHead: 'سرکاری پورٹل نوٹس بورڈ (تازہ ترین اپڈیٹس):',
+          recHead: 'تجویز کردہ کاروباری مواقع',
+          recSub: 'آپ کے علاقے کے مطابق منتخب کردہ مائیکرو انٹرپرائزز',
+          viewAll: 'تمام 12 مواقع دیکھیں ←'
+        },
+        ai: {
+          greeting: 'آداب رامیشور شرما جی! میں آپ کا <strong>ادیم سیتو اے آئی مشیر</strong> ہوں۔<br><br>میں آپ کو منافع بخش دیہی کاروبار تلاش کرنے، بینک قرض اور پی ایم ای جی پی سبسڈی کی معلومات میں مدد کر سکتا ہوں۔',
+          askPlaceholder: 'اردو میں سوال پوچھیں (مثال: تیل کی مل شروع کرنے میں کتنا خرچ آئے گا؟)...'
+        }
+      },
+      mr: {
+        dir: 'ltr',
+        tagline: 'ग्रामीण संकल्पनांना व्यावसायिक संधींशी जोडणारा सेतू',
+        help: 'मदत व संपर्क',
+        nav: {
+          home: 'मुख्य पृष्ठ',
+          dashboard: 'पोर्टल डॅशबोर्ड',
+          recommendations: 'व्यवसाय संधी',
+          planner: 'आर्थिक नियोजन व ईएमआय',
+          schemes: 'शासकीय योजना',
+          assistant: 'एआय सहाय्यक',
+          plans: 'माझे व्यवसाय आराखडे',
+          support: 'संपर्क व मार्गदर्शन'
+        },
+        hero: {
+          badge: 'ग्रामीण भारतातील ६.४ लाख गावांसाठी समर्पित',
+          title: 'आपल्या ग्रामीण व्यवसाय संकल्पनेला <span class="text-[#228B45]">यशस्वी उद्योगात</span> रूपांतरित करा',
+          desc: 'आपल्या भागातील व्यवसाय संधी शोधा, भांडवल व नफ्याचा अंदाज घ्या, शासकीय अनुदानांची माहिती मिळवा आणि एआय सल्लागाराचे मार्गदर्शन मिळवा.',
+          explore: 'व्यवसाय संधी शोधा',
+          startPlan: 'व्यवसाय योजना तयार करा'
+        },
+        dash: {
+          badge: 'लाभार्थी डॅशबोर्ड सक्रिय',
+          welcome: 'उद्यम सेतू मध्ये आपले स्वागत आहे',
+          sub: 'ग्रामीण उद्योग सुरू करण्यासाठी आणि चालवण्यासाठी आपला डिजिटल मार्गदर्शक.',
+          editProfile: 'प्रोफाइल संपादित करा',
+          newPlan: 'नवीन व्यवसाय आराखडा',
+          noticeHead: 'अधिकृत पोर्टल सूचना फलक (नवीनतम घडामोडी):',
+          recHead: 'शिफारस केलेल्या व्यवसाय संधी',
+          recSub: 'आपल्या प्रोफाइलनुसार योग्य ग्रामीण सूक्ष्म उद्योग',
+          viewAll: 'सर्व १२ संधी पहा →'
+        },
+        ai: {
+          greeting: 'नमस्कार रामेश्वर शर्मा जी! मी आपला <strong>उद्यम सेतू एआय सल्लागार</strong> आहे.<br><br>मी आपल्याला योग्य व्यवसाय निवडणे, खर्च व नफ्याचे नियोजन आणि शासकीय अनुदानांची माहिती मिळवण्यात मदत करू शकतो.',
+          askPlaceholder: 'मराठीत प्रश्न विचारा (उदा. तेल गिरणी सुरू करण्यासाठी किती खर्च येईल?)...'
+        }
+      }
+    };
+
+    // Full Language Switcher with Direction and LocalStorage
+    function toggleLanguage(lang) {
+      if (!translations[lang]) lang = 'en';
+
+      try {
+        localStorage.setItem('udyam_setu_lang', lang);
+      } catch (e) {}
+
+      const t = translations[lang];
+
+      // Update HTML attributes & RTL direction
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      // Update body classes
+      document.body.classList.remove('lang-en', 'lang-hi', 'lang-ur', 'lang-mr');
+      document.body.classList.add('lang-' + lang);
+
+      // Top bar & Header
+      const txtTagline = document.getElementById('txt-tagline');
+      if (txtTagline) txtTagline.innerText = t.tagline;
+      const txtHelp = document.getElementById('txt-help');
+      if (txtHelp) txtHelp.innerText = t.help;
+
+      // Navigation links
+      const navKeys = {
+        'nav-landing': t.nav.home,
+        'nav-dashboard': t.nav.dashboard,
+        'nav-recommendations': t.nav.recommendations,
+        'nav-planner': t.nav.planner,
+        'nav-schemes': t.nav.schemes,
+        'nav-assistant': t.nav.assistant,
+        'nav-plans': t.nav.plans,
+        'nav-support': t.nav.support
+      };
+      for (const [id, label] of Object.entries(navKeys)) {
+        const el = document.getElementById(id);
+        if (el) el.innerText = label;
+      }
+
+      // Hero Section
+      const heroBadge = document.getElementById('hero-badge');
+      if (heroBadge) heroBadge.innerText = t.hero.badge;
+      const heroTitle = document.getElementById('hero-title');
+      if (heroTitle) heroTitle.innerHTML = t.hero.title;
+      const heroDesc = document.getElementById('hero-desc');
+      if (heroDesc) heroDesc.innerText = t.hero.desc;
+      const btnExplore = document.getElementById('btn-explore');
+      if (btnExplore) btnExplore.innerText = t.hero.explore;
+      const btnStartPlan = document.getElementById('btn-start-plan');
+      if (btnStartPlan) btnStartPlan.innerText = t.hero.startPlan;
+
+      // Dashboard
+      const dashTitle = document.querySelector('#view-dashboard h1');
+      if (dashTitle) dashTitle.innerText = t.dash.welcome;
+      const dashSub = document.querySelector('#view-dashboard .text-slate-600');
+      if (dashSub) dashSub.innerText = t.dash.sub;
+
+      // AI input placeholder
+      const aiInputBox = document.getElementById('aiInputBox');
+      if (aiInputBox) aiInputBox.placeholder = t.ai.askPlaceholder;
+
+      // Update select dropdown value
+      const langSelect = document.getElementById('langSelect');
+      if (langSelect && langSelect.value !== lang) langSelect.value = lang;
+
+      // Re-render localized cards
+      renderDashboardCards();
+      window.applyRecFilters?.();
+      renderPlans();
+    }
+
+    // Init on load
+    window.addEventListener('DOMContentLoaded', () => {
+      let savedLang = 'en';
+      try {
+        savedLang = localStorage.getItem('udyam_setu_lang') || 'en';
+      } catch (e) {}
+
+      renderDashboardCards();
+      window.applyRecFilters?.();
+      renderPlans();
+      runFinancialModel();
+
+      toggleLanguage(savedLang);
+    });
+  </script>
+  <script src="./frontend/business-discovery.js"></script>
+  <script src="./frontend/financial-calculators.js"></script>
+  <script src="./frontend/financial-history.js"></script>
+  <script src="./frontend/support.js"></script>
+  <script src="./frontend/auth.js"></script>
+  <script src="./frontend/assistant.js"></script>
+  <script src="./frontend/schemes.js"></script>
+  <script src="./frontend/business-plans.js"></script>
+  <script src="./frontend/dashboard.js"></script>
+  <script src="./frontend/udyam-times-agri.js"></script>
+  <script src="./frontend/udyam-times-localization.js"></script>
+  <script src="./frontend/udyam-times-news-policy.js"></script>
+  <script src="./frontend/udyam-times-editions.js"></script>
+  <script src="./frontend/udyam-times.js"></script>
+  <script src="./frontend/csp-actions.js"></script>
+
+</body></html>

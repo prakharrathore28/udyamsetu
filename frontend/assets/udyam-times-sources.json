@@ -1,0 +1,667 @@
+{
+  "schema_version": 1,
+  "ingestion_enabled": true,
+  "scheduled_ingestion_enabled": true,
+  "sources": [
+    {
+      "id": "pib-mumbai",
+      "official_source_name": "Press Information Bureau — Mumbai",
+      "official_url": "https://www.pib.gov.in/ViewRss.aspx?lang=1&reg=1",
+      "feed_url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1",
+      "access_method": "Official PIB press-release RSS for the Mumbai office; fetched by the manual command or enabled workflow; feed items are not fetched.",
+      "reuse_permission_status": "Approved with conditions under PIB copyright policy: material may be reproduced free, accurately, with prominent acknowledgment; third-party material excluded.",
+      "permitted_metadata_fields": [
+        "headline",
+        "official RSS link",
+        "publication date only if present in feed",
+        "brief RSS summary only if present in feed",
+        "source name",
+        "category"
+      ],
+      "candidate_fields_pending_approval": [],
+      "ingestion_enabled": true,
+      "attribution_requirements": "Display the PIB office as publisher, link to the official release, preserve the headline accurately, display the date only when present; explicitly label dates absent from RSS.",
+      "supported_categories": [
+        "budgets",
+        "agriculture",
+        "dairy",
+        "poultry",
+        "mandi",
+        "food",
+        "msme",
+        "banking",
+        "trade",
+        "retail",
+        "regional",
+        "technology",
+        "fisheries",
+        "tax",
+        "schemes",
+        "startups",
+        "energy",
+        "logistics",
+        "commerce",
+        "skills",
+        "mp"
+      ],
+      "update_frequency": "Twice daily at 07:00 and 19:00 IST when the approved workflow runs; manual checks are available.",
+      "source_availability_status": "See the news snapshot source checks for the latest availability and item counts."
+    },
+    {
+      "official_source_name": "Press Information Bureau — Delhi",
+      "reuse_permission_status": "Approved with conditions under PIB copyright policy: material may be reproduced free, accurately, with prominent acknowledgment; third-party material excluded.",
+      "permitted_metadata_fields": [
+        "headline",
+        "official RSS link",
+        "publication date only if present in feed",
+        "brief RSS summary only if present in feed",
+        "source name",
+        "category"
+      ],
+      "candidate_fields_pending_approval": [],
+      "ingestion_enabled": true,
+      "attribution_requirements": "Display the PIB office as publisher, link to the official release, preserve the headline accurately, display the date only when present; explicitly label dates absent from RSS.",
+      "supported_categories": [
+        "budgets",
+        "agriculture",
+        "dairy",
+        "poultry",
+        "mandi",
+        "food",
+        "msme",
+        "banking",
+        "trade",
+        "retail",
+        "regional",
+        "technology",
+        "fisheries",
+        "tax",
+        "schemes",
+        "startups",
+        "energy",
+        "logistics",
+        "commerce",
+        "skills",
+        "mp"
+      ],
+      "update_frequency": "Twice daily at 07:00 and 19:00 IST when the approved workflow runs; manual checks are available.",
+      "id": "pib-delhi",
+      "official_url": "https://www.pib.gov.in/ViewRss.aspx?lang=1&reg=3",
+      "feed_url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+      "access_method": "Official PIB press-release RSS endpoint, region Regid=3; fetched by the manual command or enabled workflow; article pages are never crawled. Feed titles are preserved verbatim.",
+      "source_availability_status": "See the news snapshot source checks for the latest availability and item counts."
+    },
+    {
+      "official_source_name": "Press Information Bureau — Bhopal",
+      "reuse_permission_status": "Approved with conditions under PIB copyright policy: material may be reproduced free, accurately, with prominent acknowledgment; third-party material excluded.",
+      "permitted_metadata_fields": [
+        "headline",
+        "official RSS link",
+        "publication date only if present in feed",
+        "brief RSS summary only if present in feed",
+        "source name",
+        "category"
+      ],
+      "candidate_fields_pending_approval": [],
+      "ingestion_enabled": true,
+      "attribution_requirements": "Display the PIB office as publisher, link to the official release, preserve the headline accurately, display the date only when present; explicitly label dates absent from RSS.",
+      "supported_categories": [
+        "budgets",
+        "agriculture",
+        "dairy",
+        "poultry",
+        "mandi",
+        "food",
+        "msme",
+        "banking",
+        "trade",
+        "retail",
+        "regional",
+        "technology",
+        "fisheries",
+        "tax",
+        "schemes",
+        "startups",
+        "energy",
+        "logistics",
+        "commerce",
+        "skills",
+        "mp"
+      ],
+      "update_frequency": "Twice daily at 07:00 and 19:00 IST when the approved workflow runs; manual checks are available.",
+      "id": "pib-bhopal",
+      "official_url": "https://www.pib.gov.in/ViewRss.aspx?lang=1&reg=38",
+      "feed_url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=38",
+      "access_method": "Official PIB press-release RSS endpoint, region Regid=38; fetched by the manual command or enabled workflow; article pages are never crawled. Feed titles are preserved verbatim.",
+      "source_availability_status": "See the news snapshot source checks for the latest availability and item counts."
+    },
+    {
+      "official_source_name": "Press Information Bureau — National",
+      "reuse_permission_status": "Approved with conditions under PIB copyright policy: material may be reproduced free, accurately, with prominent acknowledgment; third-party material excluded.",
+      "permitted_metadata_fields": [
+        "headline",
+        "official RSS link",
+        "publication date only if present in feed",
+        "brief RSS summary only if present in feed",
+        "source name",
+        "category"
+      ],
+      "candidate_fields_pending_approval": [],
+      "ingestion_enabled": true,
+      "attribution_requirements": "Display the PIB office as publisher, link to the official release, preserve the headline accurately, display the date only when present; explicitly label dates absent from RSS.",
+      "supported_categories": [
+        "budgets",
+        "agriculture",
+        "dairy",
+        "poultry",
+        "mandi",
+        "food",
+        "msme",
+        "banking",
+        "trade",
+        "retail",
+        "regional",
+        "technology",
+        "fisheries",
+        "tax",
+        "schemes",
+        "startups",
+        "energy",
+        "logistics",
+        "commerce",
+        "skills",
+        "mp"
+      ],
+      "update_frequency": "Twice daily at 07:00 and 19:00 IST when the approved workflow runs; manual checks are available.",
+      "id": "pib-national",
+      "official_url": "https://www.pib.gov.in/ViewRss.aspx?lang=1&reg=48",
+      "feed_url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=48",
+      "access_method": "Official PIB press-release RSS endpoint, region Regid=48; fetched by the manual command or enabled workflow; article pages are never crawled. Feed titles are preserved verbatim.",
+      "source_availability_status": "See the news snapshot source checks for the latest availability and item counts."
+    },
+    {
+      "id": "rbi",
+      "official_source_name": "Reserve Bank of India (RBI)",
+      "official_url": "https://www.rbi.org.in/Scripts/rss.aspx",
+      "access_method": "Official press-release RSS linked from the RBI RSS page. Headlines and links only; no article scraping.",
+      "reuse_permission_status": "Copyright permits accurate attribution; RBI requires prior permission for internal links and written notification for homepage links.",
+      "permitted_metadata_fields": [
+        "headline",
+        "official RSS link",
+        "publication date and source time"
+      ],
+      "ingestion_enabled": false,
+      "candidate_fields_pending_approval": [
+        "headline",
+        "source_url",
+        "publication_date",
+        "feed_summary_if_terms_allow"
+      ],
+      "attribution_requirements": "Attribute RBI. Internal links require prior permission under RBI website policy.",
+      "supported_categories": [
+        "banking",
+        "tax",
+        "schemes"
+      ],
+      "update_frequency": "Disabled pending documented link-reuse permission; no automated or manual fetch is enabled.",
+      "source_availability_status": "RSS verified locally; future ingestion and public links disabled pending RBI linking permission.",
+      "feed_url": "https://rbi.org.in/pressreleases_rss.xml",
+      "link_permission_status": "pending"
+    },
+    {
+      "id": "india-budget",
+      "official_source_name": "India Budget — Ministry of Finance",
+      "official_url": "https://www.indiabudget.gov.in/budget_archive/",
+      "access_method": "Official budget documents and archive; no public RSS/API confirmed in this review",
+      "reuse_permission_status": "Unconfirmed for republication; use links to official documents pending terms review",
+      "permitted_metadata_fields": [],
+      "candidate_fields_pending_approval": [
+        "document_title",
+        "official_document_url",
+        "presentation_date",
+        "budget_year"
+      ],
+      "attribution_requirements": "Attribute Ministry of Finance / India Budget and link to the original document; do not reproduce documents or extracts without permission review.",
+      "supported_categories": [
+        "government-budgets",
+        "agriculture",
+        "dairy-livestock",
+        "msme-manufacturing",
+        "banking-tax",
+        "technology-energy",
+        "state-district"
+      ],
+      "update_frequency": "Budget-cycle publication; no fixed feed schedule",
+      "source_availability_status": "official_document_archive_verified_not_enabled"
+    },
+    {
+      "id": "agmarknet-data-gov-in",
+      "official_source_name": "AGMARKNET / Open Government Data Platform India",
+      "official_url": "https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi",
+      "access_method": "Official OGD archive XML or manually supplied verified OGD CSV. The API resource remains unavailable.",
+      "reuse_permission_status": "Government Open Data License – India permits reuse with attribution for the reviewed OGD dataset. No automated news ingestion is enabled.",
+      "permitted_metadata_fields": [
+        "commodity",
+        "variety",
+        "grade",
+        "state",
+        "district",
+        "market",
+        "minimum_price",
+        "maximum_price",
+        "modal_price",
+        "unit",
+        "observation_date"
+      ],
+      "attribution_requirements": "Attribute Directorate of Marketing & Inspection / AGMARKNET and data.gov.in, link the source and license, and display units and observation date.",
+      "supported_categories": [
+        "commodities-msp",
+        "agriculture"
+      ],
+      "update_frequency": "Dataset is described as daily; API is not currently confirmed available",
+      "source_availability_status": "Official archive retrieved. The reviewed MP observations date to October 2023; no current API verified."
+    },
+    {
+      "id": "enam",
+      "official_source_name": "National Agriculture Market (e-NAM)",
+      "official_url": "https://www.enam.gov.in/web/dashboard/live_price",
+      "access_method": "Official live-price information page; no public API contract confirmed",
+      "reuse_permission_status": "Unconfirmed",
+      "permitted_metadata_fields": [],
+      "candidate_fields_pending_approval": [
+        "commodity",
+        "market",
+        "price",
+        "observation_date",
+        "unit"
+      ],
+      "attribution_requirements": "Attribute e-NAM and link to the official page if reuse is approved.",
+      "supported_categories": [
+        "commodities-msp",
+        "agriculture"
+      ],
+      "update_frequency": "Displayed on official page; machine update frequency not confirmed",
+      "source_availability_status": "official live-price page available; public API contract and reuse terms not confirmed; ingestion disabled"
+    },
+    {
+      "id": "imd",
+      "official_source_name": "India Meteorological Department (IMD)",
+      "official_url": "https://api.imd.gov.in/public/",
+      "access_method": "Official API portal with forecast, warning and agromet advisory API references",
+      "reuse_permission_status": "API documentation is public and an API portal exists; account registration/access approval and applicable use terms must be confirmed before data reuse, storage or display. No API credential obtained.",
+      "permitted_metadata_fields": [],
+      "candidate_fields_pending_approval": [
+        "location",
+        "forecast_or_warning",
+        "issue_time",
+        "validity_period",
+        "source_advisory"
+      ],
+      "attribution_requirements": "Attribute IMD, identify location, issue time and forecast validity; confirm use terms before integration.",
+      "supported_categories": [
+        "weather-advisories",
+        "agriculture",
+        "poultry-fisheries",
+        "state-district"
+      ],
+      "update_frequency": "Per API product; product-specific schedules and validity apply",
+      "source_availability_status": "API product documentation verified; account registration/access and reuse terms unresolved; no weather records enabled"
+    },
+    {
+      "id": "agriculture-ministry",
+      "official_source_name": "Ministry of Agriculture & Farmers Welfare",
+      "official_url": "https://agriwelfare.gov.in/",
+      "access_method": "Official ministry publications and notices; dedicated feed not confirmed",
+      "reuse_permission_status": "Unconfirmed",
+      "permitted_metadata_fields": [],
+      "candidate_fields_pending_approval": [
+        "notice_title",
+        "source_url",
+        "publication_date"
+      ],
+      "attribution_requirements": "Attribute the ministry and link to the original notice or document.",
+      "supported_categories": [
+        "agriculture",
+        "commodities-msp",
+        "government-budgets",
+        "state-district"
+      ],
+      "update_frequency": "As published; no feed schedule confirmed",
+      "source_availability_status": "official_publication_pages_not_feed_verified"
+    },
+    {
+      "id": "nddb",
+      "official_source_name": "National Dairy Development Board (NDDB)",
+      "official_url": "https://www.nddb.coop/press",
+      "access_method": "Official press-release listing; feed not confirmed",
+      "reuse_permission_status": "Report-wide redistribution permission was not established. The market desk cites a historical factual figure with a link; no report text or images are reproduced.",
+      "permitted_metadata_fields": [],
+      "candidate_fields_pending_approval": [
+        "press_release_title",
+        "source_url",
+        "publication_date"
+      ],
+      "attribution_requirements": "Attribute NDDB and link to the release; do not rely on the page as a sole basis for financial decisions.",
+      "supported_categories": [
+        "dairy-livestock",
+        "agriculture",
+        "technology-energy",
+        "state-district"
+      ],
+      "update_frequency": "As published; no feed schedule confirmed",
+      "source_availability_status": "Annual report reviewed for one historical Varanasi Milk Union figure. No current local procurement rate or structured feed verified."
+    },
+    {
+      "id": "dahd",
+      "official_source_name": "Department of Animal Husbandry & Dairying (DAHD)",
+      "official_url": "https://www.dahd.gov.in/whats-new",
+      "access_method": "Official What's New, press-release and document pages; feed not confirmed",
+      "reuse_permission_status": "DAHD website policy requires prior permission for reproduction; no permission obtained. Links only.",
+      "permitted_metadata_fields": [],
+      "candidate_fields_pending_approval": [
+        "notice_title",
+        "source_url",
+        "publication_date"
+      ],
+      "attribution_requirements": "Attribute DAHD and link to the official notice/document.",
+      "supported_categories": [
+        "dairy-livestock",
+        "poultry-fisheries",
+        "agriculture",
+        "state-district"
+      ],
+      "update_frequency": "As published; no feed schedule confirmed",
+      "source_availability_status": "official publications available; no feed or reproduction permission verified; ingestion disabled"
+    },
+    {
+      "id": "nabard",
+      "official_source_name": "National Bank for Agriculture and Rural Development (NABARD)",
+      "official_url": "https://www.nabard.org/",
+      "access_method": "Official website and reports; active feed not confirmed in this review",
+      "reuse_permission_status": "Unconfirmed",
+      "permitted_metadata_fields": [],
+      "candidate_fields_pending_approval": [
+        "release_title",
+        "source_url",
+        "publication_date"
+      ],
+      "attribution_requirements": "Attribute NABARD and link to its original publication. Do not substitute a third-party story for the source document.",
+      "supported_categories": [
+        "banking-tax",
+        "agriculture",
+        "msme-manufacturing",
+        "retail-rural-enterprise",
+        "technology-energy",
+        "state-district"
+      ],
+      "update_frequency": "As published; feed schedule not confirmed",
+      "source_availability_status": "official_website_verified_feed_unconfirmed"
+    },
+    {
+      "id": "msme-ministry",
+      "official_source_name": "Ministry of Micro, Small & Medium Enterprises",
+      "official_url": "https://www.msme.gov.in/whats-new",
+      "access_method": "Official dated What's New and document pages; feed not confirmed",
+      "reuse_permission_status": "Unconfirmed",
+      "permitted_metadata_fields": [],
+      "candidate_fields_pending_approval": [
+        "notice_title",
+        "source_url",
+        "publication_date"
+      ],
+      "attribution_requirements": "Attribute the Ministry and link to the original notice; validate displayed dates and document version.",
+      "supported_categories": [
+        "msme-manufacturing",
+        "retail-rural-enterprise",
+        "banking-tax",
+        "government-budgets",
+        "state-district"
+      ],
+      "update_frequency": "As published; page metadata may need manual validation",
+      "source_availability_status": "official_publication_page_verified_feed_unconfirmed_metadata_review_required"
+    },
+    {
+      "id": "mofpi",
+      "official_source_name": "Ministry of Food Processing Industries (MoFPI)",
+      "official_url": "https://mofpi.gov.in/whats-new",
+      "access_method": "Official dated What's New, document and guideline pages; feed not confirmed",
+      "reuse_permission_status": "Unconfirmed",
+      "permitted_metadata_fields": [],
+      "candidate_fields_pending_approval": [
+        "notice_title",
+        "source_url",
+        "publication_date"
+      ],
+      "attribution_requirements": "Attribute MoFPI and link to the original notice or guideline.",
+      "supported_categories": [
+        "food-processing",
+        "msme-manufacturing",
+        "government-budgets",
+        "state-district"
+      ],
+      "update_frequency": "As published; no feed schedule confirmed",
+      "source_availability_status": "official_publication_pages_verified_feed_unconfirmed"
+    },
+    {
+      "id": "dgft",
+      "official_source_name": "Directorate General of Foreign Trade (DGFT)",
+      "official_url": "https://www.dgft.gov.in/CP/",
+      "access_method": "Official trade notices, notifications and public notices; public feed/API not confirmed",
+      "reuse_permission_status": "Unconfirmed",
+      "permitted_metadata_fields": [],
+      "candidate_fields_pending_approval": [
+        "notice_title",
+        "source_url",
+        "publication_date",
+        "effective_date_if_published"
+      ],
+      "attribution_requirements": "Attribute DGFT and link to the original notice. Preserve effective dates and scope exactly.",
+      "supported_categories": [
+        "export-import",
+        "banking-tax",
+        "msme-manufacturing",
+        "state-district"
+      ],
+      "update_frequency": "As published; no feed schedule confirmed",
+      "source_availability_status": "official_notice_pages_verified_feed_unconfirmed"
+    },
+    {
+      "id": "pib-msp-kharif-2026-27",
+      "official_source_name": "PIB — Cabinet MSP announcement for Kharif Marketing Season 2026-27",
+      "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617&lang=1&reg=3",
+      "access_method": "Official PIB press release; values manually transcribed from the dated official table into a curated static snapshot; no external scraping or scheduled fetch.",
+      "reuse_permission_status": "PIB copyright policy permits accurate reproduction with prominent acknowledgment; excludes third-party material.",
+      "permitted_metadata_fields": [
+        "crop",
+        "marketing season",
+        "MSP rupees per quintal",
+        "announcement date",
+        "official source link"
+      ],
+      "candidate_fields_pending_approval": [],
+      "ingestion_enabled": false,
+      "attribution_requirements": "Display PIB and the original press release link alongside every crop row; retain the announcement date and unit.",
+      "supported_categories": [
+        "commodities-msp",
+        "agriculture"
+      ],
+      "update_frequency": "Manual verification when official announcement changes; no automated fetch",
+      "source_availability_status": "official announcement verified; Kharif Marketing Season 2026-27; announcement date 2026-05-13"
+    },
+    {
+      "id": "pib-msp-rabi-2027-28",
+      "official_source_name": "PIB — Cabinet MSP announcement for Rabi Marketing Season 2027-28",
+      "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2316956&lang=2&reg=3",
+      "access_method": "Official PIB press release; values manually transcribed from the dated official table into a curated static snapshot; no external scraping or scheduled fetch.",
+      "reuse_permission_status": "PIB copyright policy permits accurate reproduction with prominent acknowledgment; excludes third-party material.",
+      "permitted_metadata_fields": [
+        "crop",
+        "marketing season",
+        "MSP rupees per quintal",
+        "announcement date",
+        "official source link"
+      ],
+      "candidate_fields_pending_approval": [],
+      "ingestion_enabled": false,
+      "attribution_requirements": "Display PIB and the original press release link alongside every crop row; retain the announcement date and unit.",
+      "supported_categories": [
+        "commodities-msp",
+        "agriculture"
+      ],
+      "update_frequency": "Manual verification when official announcement changes; no automated fetch",
+      "source_availability_status": "official announcement verified; Rabi Marketing Season 2027-28; announcement date 2026-09-30"
+    },
+    {
+      "id": "pib-index",
+      "official_source_name": "Press Information Bureau — Ministry release index",
+      "official_url": "https://www.pib.gov.in/AllRelease.aspx?MenuId=22&PMO=1&lang=1&reg=1",
+      "feed_url": "https://www.pib.gov.in/AllRelease.aspx?MenuId=22&PMO=1&lang=1&reg=1",
+      "access_method": "Public official release index and bounded linked press-release metadata; no article bodies retained.",
+      "reuse_permission_status": "PIB copyright policy permits accurate attributed reproduction, excluding third-party material.",
+      "permitted_metadata_fields": [
+        "headline",
+        "official release link",
+        "publisher publication timestamp",
+        "source name",
+        "category"
+      ],
+      "attribution_requirements": "Credit PIB and link to the original release. Publisher local time is interpreted as IST.",
+      "supported_categories": [
+        "all"
+      ],
+      "update_frequency": "Twice daily",
+      "source_availability_status": "Official index and linked release metadata checked",
+      "ingestion_enabled": true
+    },
+    {
+      "id": "sidbi",
+      "official_source_name": "Small Industries Development Bank of India",
+      "official_url": "https://www.sidbi.in/en/press-releases",
+      "access_method": "Source review only",
+      "reuse_permission_status": "Press page HTTP 200; page's public JSON endpoint returned 403. Copyright permits accurate attribution; access restriction respected.",
+      "permitted_metadata_fields": [],
+      "attribution_requirements": "Review source-specific terms before enabling.",
+      "supported_categories": [],
+      "update_frequency": "Unconfirmed",
+      "source_availability_status": "Press page HTTP 200; page's public JSON endpoint returned 403. Copyright permits accurate attribution; access restriction respected.",
+      "ingestion_enabled": false
+    },
+    {
+      "id": "sebi",
+      "official_source_name": "Securities and Exchange Board of India",
+      "official_url": "https://www.sebi.gov.in/rss.html",
+      "access_method": "Source review only",
+      "reuse_permission_status": "Official RSS advertised; TLS verification failed in this environment. Copyright and hyperlink terms require review.",
+      "permitted_metadata_fields": [],
+      "attribution_requirements": "Review source-specific terms before enabling.",
+      "supported_categories": [],
+      "update_frequency": "Unconfirmed",
+      "source_availability_status": "Official RSS advertised; TLS verification failed in this environment. Copyright and hyperlink terms require review.",
+      "ingestion_enabled": false
+    },
+    {
+      "id": "apeda",
+      "official_source_name": "APEDA",
+      "official_url": "https://apeda.gov.in/",
+      "access_method": "Source review only",
+      "reuse_permission_status": "Homepage HTTP 200; /feed returned HTML. Terms restrict republication without written permission.",
+      "permitted_metadata_fields": [],
+      "attribution_requirements": "Review source-specific terms before enabling.",
+      "supported_categories": [],
+      "update_frequency": "Unconfirmed",
+      "source_availability_status": "Homepage HTTP 200; /feed returned HTML. Terms restrict republication without written permission.",
+      "ingestion_enabled": false
+    },
+    {
+      "id": "icar",
+      "official_source_name": "Indian Council of Agricultural Research",
+      "official_url": "https://icar.org.in/en/archive-news",
+      "access_method": "Source review only",
+      "reuse_permission_status": "Archive HTTP 200; older magazine PDFs. Media-release policy permits news reporting, but portal copyright policy requires permission. Clarify scope before automation.",
+      "permitted_metadata_fields": [],
+      "attribution_requirements": "Review source-specific terms before enabling.",
+      "supported_categories": [],
+      "update_frequency": "Unconfirmed",
+      "source_availability_status": "Archive HTTP 200; older magazine PDFs. Media-release policy permits news reporting, but portal copyright policy requires permission. Clarify scope before automation.",
+      "ingestion_enabled": false
+    },
+    {
+      "id": "fisheries",
+      "official_source_name": "Department of Fisheries",
+      "official_url": "https://dof.gov.in/",
+      "access_method": "Source review only",
+      "reuse_permission_status": "Connection failed in this environment; feed and permissions unconfirmed.",
+      "permitted_metadata_fields": [],
+      "attribution_requirements": "Review source-specific terms before enabling.",
+      "supported_categories": [],
+      "update_frequency": "Unconfirmed",
+      "source_availability_status": "Connection failed in this environment; feed and permissions unconfirmed.",
+      "ingestion_enabled": false
+    },
+    {
+      "id": "cbic",
+      "official_source_name": "Central Board of Indirect Taxes and Customs",
+      "official_url": "https://www.cbic.gov.in/",
+      "access_method": "Source review only",
+      "reuse_permission_status": "Connection failed in this environment; feed and reuse unconfirmed.",
+      "permitted_metadata_fields": [],
+      "attribution_requirements": "Review source-specific terms before enabling.",
+      "supported_categories": [],
+      "update_frequency": "Unconfirmed",
+      "source_availability_status": "Connection failed in this environment; feed and reuse unconfirmed.",
+      "ingestion_enabled": false
+    },
+    {
+      "id": "gst-council",
+      "official_source_name": "GST Council",
+      "official_url": "https://gstcouncil.gov.in/en/copyright-policy",
+      "access_method": "Source review only",
+      "reuse_permission_status": "Policy page HTTP 200; prior permission required for reproduction.",
+      "permitted_metadata_fields": [],
+      "attribution_requirements": "Review source-specific terms before enabling.",
+      "supported_categories": [],
+      "update_frequency": "Unconfirmed",
+      "source_availability_status": "Policy page HTTP 200; prior permission required for reproduction.",
+      "ingestion_enabled": false
+    },
+    {
+      "id": "mnre",
+      "official_source_name": "Ministry of New and Renewable Energy",
+      "official_url": "https://mnre.gov.in/",
+      "access_method": "Source review only",
+      "reuse_permission_status": "Connection failed in this environment; feed and reuse unconfirmed.",
+      "permitted_metadata_fields": [],
+      "attribution_requirements": "Review source-specific terms before enabling.",
+      "supported_categories": [],
+      "update_frequency": "Unconfirmed",
+      "source_availability_status": "Connection failed in this environment; feed and reuse unconfirmed.",
+      "ingestion_enabled": false
+    },
+    {
+      "id": "mp-government",
+      "official_source_name": "Madhya Pradesh Government",
+      "official_url": "https://www.mp.gov.in/",
+      "access_method": "Source review only",
+      "reuse_permission_status": "Connection failed in this environment; feed and reuse unconfirmed.",
+      "permitted_metadata_fields": [],
+      "attribution_requirements": "Review source-specific terms before enabling.",
+      "supported_categories": [],
+      "update_frequency": "Unconfirmed",
+      "source_availability_status": "Connection failed in this environment; feed and reuse unconfirmed.",
+      "ingestion_enabled": false
+    },
+    {
+      "id": "mp-pr",
+      "official_source_name": "Madhya Pradesh Public Relations",
+      "official_url": "https://www.mpinfo.org/",
+      "access_method": "Source review only",
+      "reuse_permission_status": "Connection failed in this environment; no approved feed established.",
+      "permitted_metadata_fields": [],
+      "attribution_requirements": "Review source-specific terms before enabling.",
+      "supported_categories": [],
+      "update_frequency": "Unconfirmed",
+      "source_availability_status": "Connection failed in this environment; no approved feed established.",
+      "ingestion_enabled": false
+    }
+  ]
+}

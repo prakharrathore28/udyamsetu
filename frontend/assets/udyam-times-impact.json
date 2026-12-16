@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "analyses": [
+    {
+      "article_id": "667f2f6f584f43dfa361b3b9",
+      "source_id": "pib-delhi",
+      "source_url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2349471&reg=48&lang=2",
+      "publication_date": "2026-12-14",
+      "review_status": "source_reviewed",
+      "review_date": "2026-12-15",
+      "content_language": "en",
+      "facts": {
+        "announcement": "PIB reported the minister’s remarks at a workshop in Shillong on possible uses of cold plasma in agriculture and food processing, including mushroom production and food preservation.",
+        "policy_status": "not_assessed",
+        "region": "Northeast India; workshop held in Shillong",
+        "effective_date": null,
+        "funding": null,
+        "eligibility": null,
+        "application_instructions": null
+      },
+      "interpretation": {
+        "why_it_matters": "The remarks point to research directions, not a confirmed commercial rollout.",
+        "who_may_be_affected": "Growers, food processors and researchers interested in evaluating these methods.",
+        "sectors": ["Agriculture", "Food processing"],
+        "opportunities": ["Explore whether a small mushroom or food-processing operation could benefit from relevant research; no demand or returns have been verified."],
+        "risks": ["Equipment suitability, safety, costs and local demand require independent assessment."],
+        "next_steps": ["Read the official release and consult a qualified agricultural or food technology specialist before investing."]
+      },
+      "business_slugs": ["mushroom-farming"],
+      "scheme_slugs": ["pmfme"]
+    }
+  ]
+}

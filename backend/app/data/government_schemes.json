@@ -1,0 +1,235 @@
+{
+  "verified_on": "2026-11-27",
+  "schemes": [
+    {
+      "slug": "pmegp",
+      "name": "Prime Minister's Employment Generation Programme (PMEGP)",
+      "description": "PMEGP is reported as active in FY 2026-27 by official Ministry of MSME releases and the 2026-27 outcome budget. This record does not verify current application acceptance or every current guideline; check the official PMEGP source.",
+      "target_beneficiaries": "Prospective micro-enterprise promoters and other applicant classes described in PMEGP guidelines.",
+      "eligibility_summary": "PMEGP activity is reported for FY 2026-27. Applicant classes, new-unit conditions, project limits, subsidy rates, and current application status must be checked against current guidelines and the implementing agency; this record is not an eligibility decision.",
+      "financial_assistance": "The programme is described as credit-linked with margin-money support. Current rates, project limits, and availability are not asserted here; verify the latest official guideline before relying on any amount.",
+      "benefits": [
+        "Credit-linked support for setting up eligible micro-enterprises",
+        "Implementation through KVIC and other designated agencies"
+      ],
+      "required_documents": [],
+      "document_checklist_status": "No current document checklist was verified; consult the official application portal or implementing agency.",
+      "application_process": "An official PMEGP application portal is available. Confirm that applications are currently being accepted and follow the latest portal checklist.",
+      "official_source_url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2329819&lang=2&reg=48",
+      "verification_status": "requires_verification",
+      "status_note": "Reviewed 2026-12-13 against a PIB release dated 2026-10-28 and the Union Budget Outcome Budget 2026-27: official reporting shows PMEGP activity in FY 2026-27. Current operational guidelines, portal acceptance, and individual eligibility details still require confirmation with KVIC or the implementing agency.",
+      "last_verified_at": "2026-12-13",
+      "business_tags": [
+        "manufacturing",
+        "services",
+        "retail",
+        "food_processing",
+        "agriculture_allied",
+        "micro_enterprise"
+      ],
+      "beneficiary_tags": [
+        "individual",
+        "self_help_group",
+        "cooperative"
+      ],
+      "states": []
+    },
+    {
+      "slug": "pmmy",
+      "name": "Pradhan Mantri MUDRA Yojana (PMMY)",
+      "description": "Institutional credit for micro-enterprises, including non-farm activities and allied activities such as dairy, poultry, and beekeeping.",
+      "target_beneficiaries": "Micro-enterprises seeking term-loan or working-capital credit through participating lending institutions.",
+      "eligibility_summary": "The Department of Financial Services describes PMMY for micro-enterprises and lists Shishu, Kishore, Tarun, and Tarun Plus loan categories. A lender assesses each application; this record does not determine eligibility or approval.",
+      "financial_assistance": "Official DFS information lists Shishu up to ₹50,000; Kishore above ₹50,000 and up to ₹5 lakh; Tarun above ₹5 lakh and up to ₹10 lakh; and Tarun Plus above ₹10 lakh and up to ₹20 lakh for eligible entrepreneurs who have successfully repaid a prior Tarun loan. Confirm current terms with a participating lender.",
+      "benefits": [
+        "Term-loan and working-capital credit may be available through member lending institutions",
+        "The DFS page states collateral is not required under PMMY"
+      ],
+      "required_documents": [],
+      "document_checklist_status": "The DFS scheme page does not provide a complete universal checklist; the participating lender determines documents for the application.",
+      "application_process": "Contact a participating bank, NBFC, or microfinance institution and follow its current application process and documentation requirements.",
+      "official_source_url": "https://financialservices.gov.in/pradhan-mantri-mudra-yojana-pmmy",
+      "verification_status": "verified",
+      "status_note": "Scheme purpose and loan-category information were checked against the Department of Financial Services page on 2026-11-26. Loan sanction and current lender terms are not guaranteed.",
+      "last_verified_at": "2026-11-27",
+      "business_tags": [
+        "manufacturing",
+        "services",
+        "retail",
+        "agriculture_allied",
+        "dairy",
+        "poultry",
+        "beekeeping",
+        "micro_enterprise"
+      ],
+      "beneficiary_tags": [
+        "individual",
+        "woman",
+        "sc_st",
+        "self_help_group",
+        "micro_enterprise"
+      ],
+      "states": []
+    },
+    {
+      "slug": "stand-up-india",
+      "name": "Stand-Up India",
+      "description": "A bank-credit scheme for women and SC/ST entrepreneurs establishing greenfield enterprises. The Union Cabinet approved continuation through 31 March 2031 in November 2026; implementation details should be checked with the official portal and lending bank.",
+      "target_beneficiaries": "Women and Scheduled Caste or Scheduled Tribe entrepreneurs establishing a new greenfield enterprise.",
+      "eligibility_summary": "The 11 November 2026 Cabinet release identifies women, SC and ST entrepreneurs setting up new greenfield enterprises in manufacturing, services, trading, or agriculture-allied activities. Bank appraisal and detailed operational conditions still apply.",
+      "financial_assistance": "The Cabinet release describes term or composite loans above ₹10 lakh and up to ₹1 crore, up to 85% of project cost. This is a loan facility, not a guaranteed grant or loan sanction.",
+      "benefits": [
+        "Bank credit for greenfield enterprise creation",
+        "The 2026 Cabinet release describes credit-guarantee coverage; consult the implementing bank for current terms"
+      ],
+      "required_documents": [],
+      "document_checklist_status": "The Cabinet release does not define a complete document checklist; obtain the current checklist from the official portal and lending bank.",
+      "application_process": "The Cabinet approved continuation on 2026-11-11. Confirm the current application channel and operating instructions with the official Stand-Up India portal or a participating bank.",
+      "official_source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3",
+      "verification_status": "verified",
+      "status_note": "Continuation and summary terms checked against the Press Information Bureau Cabinet release dated 2026-11-11. Individual applications remain subject to current guidelines and bank appraisal.",
+      "last_verified_at": "2026-11-27",
+      "business_tags": [
+        "manufacturing",
+        "services",
+        "retail",
+        "trading",
+        "agriculture_allied",
+        "greenfield"
+      ],
+      "beneficiary_tags": [
+        "woman",
+        "sc_st"
+      ],
+      "states": [],
+      "eligibility_rules_complete": false,
+      "eligibility_rules": [
+        {
+          "field": "beneficiary_profile",
+          "op": "any_of",
+          "value": [
+            "woman",
+            "sc_st"
+          ],
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3",
+          "source_note": "PIB states eligible borrowers include women, SC and ST entrepreneurs.",
+          "verified_at": "2026-11-11"
+        },
+        {
+          "field": "is_greenfield",
+          "op": "eq",
+          "value": true,
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3",
+          "source_note": "PIB states support is for setting up new/greenfield enterprises.",
+          "verified_at": "2026-11-11"
+        },
+        {
+          "field": "business_sector",
+          "op": "in",
+          "value": [
+            "manufacturing",
+            "services",
+            "trading",
+            "agri_allied"
+          ],
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3",
+          "source_note": "PIB lists manufacturing, services, trading and agri-allied activities.",
+          "verified_at": "2026-11-11"
+        },
+        {
+          "field": "loan_amount",
+          "op": "gt",
+          "value": 1000000,
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3",
+          "source_note": "PIB describes eligible loan amounts above INR 10 lakh.",
+          "verified_at": "2026-11-11"
+        },
+        {
+          "field": "loan_amount",
+          "op": "lte",
+          "value": 10000000,
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3",
+          "source_note": "PIB describes loans up to INR 1 crore.",
+          "verified_at": "2026-11-11"
+        },
+        {
+          "field": "loan_amount",
+          "op": "lte_ratio_of",
+          "other_field": "project_cost",
+          "value": 0.85,
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3",
+          "source_note": "PIB states the loan may be up to 85% of project cost.",
+          "verified_at": "2026-11-11"
+        }
+      ]
+    },
+    {
+      "slug": "pmfme",
+      "name": "PM Formalisation of Micro Food Processing Enterprises (PMFME)",
+      "description": "MoFPI supports formalisation and upgrading of micro food-processing enterprises. PIB reported a temporary extension through 2026-09-30; the Government of Andhra Pradesh PMFME implementation site subsequently lists an interim extension through 2027-03-31. Current central, component, and state application availability must be confirmed.",
+      "target_beneficiaries": "Individual micro food-processing enterprises and eligible FPOs, SHGs, cooperatives, and other organisations described by MoFPI.",
+      "eligibility_summary": "MoFPI describes support for new and existing micro food-processing units and group infrastructure. Component-specific eligibility and the currently applicable application window vary and require confirmation with MoFPI and the relevant State Nodal Agency.",
+      "financial_assistance": "MoFPI's published page describes credit-linked subsidy for eligible individual units and common infrastructure. Because current scheme-window and component guidance may change, no subsidy amount is treated as currently available here; verify the latest guideline.",
+      "benefits": [
+        "Potential technical, business, formalisation, branding, and credit-linked support for eligible food-processing activities"
+      ],
+      "required_documents": [],
+      "document_checklist_status": "A current checklist was not verified; consult the PMFME portal and the relevant State Nodal Agency or District Resource Person.",
+      "application_process": "Use the official PMFME portal and confirm that the relevant component is accepting applications before preparing an application.",
+      "official_source_url": "https://www.mofpi.gov.in/schemes/pmfme",
+      "verification_status": "requires_verification",
+      "status_note": "Reviewed 2026-12-13. PIB public information dated 2026-05-22 reports extension through 2026-09-30 (https://www.pib.gov.in/PressReleasePage.aspx?PRID=2264199&lang=2&reg=48). The Government of Andhra Pradesh PMFME implementation site lists an interim tenure extension through 2027-03-31 (https://www.pmfmeap.org/sites/default/files/2026-10/PMFME%20Extension_upto%2031st%20March%202027_0.pdf). The state implementation notice does not establish applicability in every state or component; confirm with MoFPI and the relevant State Nodal Agency.",
+      "last_verified_at": "2026-12-13",
+      "business_tags": [
+        "food_processing",
+        "pickle",
+        "papad",
+        "bakery",
+        "dairy",
+        "agriculture",
+        "fpo",
+        "self_help_group"
+      ],
+      "beneficiary_tags": [
+        "individual",
+        "self_help_group",
+        "fpo",
+        "cooperative"
+      ],
+      "states": []
+    },
+    {
+      "slug": "day-nrlm",
+      "name": "Deendayal Antyodaya Yojana – National Rural Livelihoods Mission (DAY-NRLM)",
+      "description": "A Ministry of Rural Development mission that organises rural poor households into women-led self-help groups and community institutions and supports livelihoods and financial inclusion.",
+      "target_beneficiaries": "Rural poor households reached through the mission's community institutions, especially women-led Self-Help Groups and their federations.",
+      "eligibility_summary": "The official source describes social mobilisation through SHGs and community identification processes. Individual participation, local processes, and current state-specific support must be verified with the State Rural Livelihoods Mission.",
+      "financial_assistance": "Support is channelled through community institutions and state mission processes. No individual grant, loan amount, or current benefit is asserted in this entry.",
+      "benefits": [
+        "Community-based livelihood planning and institutional support",
+        "Potential access to financial-inclusion and livelihood resources through local SHG institutions"
+      ],
+      "required_documents": [],
+      "document_checklist_status": "Documents and local participation requirements vary; ask the Block Mission Management Unit or State Rural Livelihoods Mission.",
+      "application_process": "Contact the local SHG, Village Organisation, Cluster Level Federation, or State Rural Livelihoods Mission. This entry is advisory and is not an application channel.",
+      "official_source_url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160988&id=160988&lang=1&reg=3",
+      "verification_status": "requires_verification",
+      "status_note": "Reviewed 2026-12-13 against a PIB note reporting DAY-NRLM activity as of 2026-12-01. The national overview does not establish an individual grant or loan, eligibility, document checklist, or state-level process. Confirm participation and current support with the State Rural Livelihoods Mission or Block Mission Management Unit.",
+      "last_verified_at": "2026-12-13",
+      "business_tags": [
+        "agriculture",
+        "dairy",
+        "food_processing",
+        "handicrafts",
+        "livelihood",
+        "self_help_group"
+      ],
+      "beneficiary_tags": [
+        "rural_poor_household",
+        "woman",
+        "self_help_group"
+      ],
+      "states": []
+    }
+  ]
+}

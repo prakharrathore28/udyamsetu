@@ -1,0 +1,91 @@
+name: Udyam Times news update
+
+on:
+  schedule:
+    - cron: '30 1 * * *'
+    - cron: '30 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: udyam-times-news
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Restore the previous validated news artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 frontend/scripts/udyam_times_artifact.py restore
+      - name: Fetch approved official feeds
+        id: ingest
+        env:
+          UDYAM_EDITION_CRON: ${{ github.event.schedule }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          created_at="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
+          test -n "$created_at"
+          export UDYAM_EDITION_REFERENCE="$created_at"
+          set +e
+          python3 frontend/scripts/ingest_udyam_times.py --update-mode github_actions
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Import linked PIB language editions
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python3 frontend/scripts/review_udyam_times_localization.py --fetch-official --write --limit 1
+      - name: Validate and stage the news snapshot
+        run: |
+          python3 frontend/scripts/validate_udyam_times_news.py
+          python3 frontend/scripts/udyam_times_artifact.py stage
+      - name: Upload validated news snapshot
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: udyam-times-validated
+          path: news-release/
+          if-no-files-found: error
+          retention-days: 30
+      # Enable only after the repository owner confirms Open-Meteo non-commercial eligibility.
+      - name: Restore validated weather snapshot
+        if: vars.UDYAM_OPEN_METEO_NONCOMMERCIAL == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 frontend/scripts/udyam_times_weather_artifact.py restore
+      - name: Refresh Open-Meteo forecasts
+        id: weather
+        if: vars.UDYAM_OPEN_METEO_NONCOMMERCIAL == 'true'
+        continue-on-error: true
+        run: python3 frontend/scripts/activate_udyam_times_market.py --fetch-weather --confirm-noncommercial
+      - name: Stage validated weather snapshot
+        if: vars.UDYAM_OPEN_METEO_NONCOMMERCIAL == 'true'
+        run: python3 frontend/scripts/udyam_times_weather_artifact.py stage
+      - name: Upload weather snapshot
+        if: vars.UDYAM_OPEN_METEO_NONCOMMERCIAL == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: udyam-times-weather-validated
+          path: weather-release/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Report weather refresh failure
+        if: steps.weather.outcome == 'failure'
+        run: |
+          echo "Weather refresh failed. The previous validated forecast was retained."
+          exit 1
+      - name: Report source failures
+        if: steps.ingest.outputs.exit_code != '0'
+        run: |
+          echo "One or more sources failed. The validated artifact retains prior articles; review source checks."
+          exit 1

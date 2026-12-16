@@ -1,0 +1,65 @@
+#view-times .ut-agri-desk {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  text-align: start;
+}
+#view-times .ut-agri-card {
+  min-width: 0;
+  border: 1px solid #d7e6da;
+  border-radius: 1rem;
+  background: #fff;
+  padding: 1.25rem;
+  overflow-wrap: anywhere;
+}
+#view-times .ut-agri-card:first-child { grid-column: 1 / -1; }
+#view-times .ut-agri-card h3 {
+  color: #14532d;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  border-block-end: 1px solid #d7e6da;
+  padding-block-end: .5rem;
+  margin-block-end: .8rem;
+}
+#view-times .ut-agri-card h4 { color: #14532d; font-weight: 700; margin-block: .6rem .2rem; }
+#view-times .ut-agri-card p { line-height: 1.5; margin-block: .25rem; }
+#view-times .ut-agri-label { display: grid; gap: .3rem; max-width: 24rem; font-size: .85rem; font-weight: 600; }
+#view-times .ut-agri-select { width: 100%; min-width: 0; border-radius: .65rem; border: 1px solid #b9cebd; padding: .6rem 2rem .6rem .7rem; }
+#view-times[dir="rtl"] .ut-agri-select { background-position: left .5rem center; padding-inline: 2rem .7rem; }
+#view-times .ut-forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .6rem;
+  margin-block: .6rem;
+}
+#view-times .ut-forecast-day { border: 1px solid #d7e6da; background: #f4f8f4; border-radius: .7rem; padding: .65rem; font-size: .8rem; }
+#view-times .ut-forecast-day strong { color: #14532d; }
+#view-times .ut-agri-muted { color: #526477; font-size: .8rem; }
+#view-times .ut-agri-stale { color: #864608; font-size: .85rem; font-weight: 700; }
+#view-times .ut-agri-link { color: #14532d; text-decoration: underline; margin-inline-end: .6rem; font-size: .85rem; font-weight: 600; }
+#view-times .ut-agri-price { color: #14532d; font-weight: 700; font-size: 1.2rem; }
+#view-times .ut-advisory { padding-block: .5rem; border-block-end: 1px solid #e1e9e1; }
+#view-times .ut-market { min-width: 0; text-align: start; }
+#view-times .ut-market-table { max-width: 100%; overflow-x: auto; }
+@media (max-width: 767px) {
+  #view-times .ut-agri-desk { grid-template-columns: minmax(0, 1fr); }
+  #view-times .ut-agri-card { padding: .9rem; }
+  #view-times .ut-forecast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 340px) {
+  #view-times .ut-forecast-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+#view-times .ut-agri-pager:not([hidden]) { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-block: .7rem; }
+#view-times .ut-agri-button { border: 1px solid #b9cebd; color: #14532d; border-radius: .5rem; padding: .4rem .7rem; font-weight: 600; background: white; }
+#view-times .ut-agri-button:disabled { opacity: .5; cursor: not-allowed; }
+#view-times .ut-market #ut-market-stale { color: #864608; margin-block: .5rem; }
+
+/* Keep wide data tables inside their own scroll containers. */
+#view-times .ut-market-table th { text-align: start; border-block-end: 2px solid #c8dccb; }
+#view-times .ut-market-table tbody tr:nth-child(even) { background: #f5f8f5; }
+#view-times .ut-market-table tbody tr:hover { background: #eaf5ec; }
+#view-times .ut-market-table td { font-variant-numeric: tabular-nums; }
+#view-times .ut-agri-pager button:focus-visible,
+#view-times .ut-agri-link:focus-visible { outline: 2px solid #228b45; outline-offset: 2px; }

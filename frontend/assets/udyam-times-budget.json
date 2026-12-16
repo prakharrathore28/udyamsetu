@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-15",
+  "sources": [
+    {
+      "id": "union",
+      "name": "Press Information Bureau / Ministry of Finance, Government of India",
+      "policy_url": "https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6",
+      "permission": "Budget portal documents are linked only. Figures and summaries are independently sourced from PIB, with attribution."
+    },
+    {
+      "id": "mp",
+      "name": "Finance Department, Government of Madhya Pradesh",
+      "policy_url": "https://finance.mp.gov.in/copyright-policy",
+      "permission": "Prior permission required for reproduction. Edition metadata and document links only until permission is obtained."
+    }
+  ],
+  "editions": [
+    {
+      "id": "union-2026",
+      "kind": "union",
+      "state": "",
+      "year": "2026-27",
+      "source_id": "union",
+      "publication_date": "2026-02-01",
+      "status": "reviewed",
+      "documents": [
+        {
+          "label": "Budget speech",
+          "url": "https://www.indiabudget.gov.in/doc/Budget_Speech.pdf"
+        },
+        {
+          "label": "Expenditure Statement 3",
+          "url": "https://www.indiabudget.gov.in/doc/eb/stat3a.pdf"
+        },
+        {
+          "label": "PIB budget highlights",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221455&lang=1&reg=3"
+        }
+      ],
+      "allocations": [
+        {
+          "sector": "agriculture",
+          "category": "Department of Agriculture and Farmers Welfare",
+          "unit": "INR_crore",
+          "estimate": "BE",
+          "previous_year": "2025-26",
+          "previous": 127290.16,
+          "current": 130561.38,
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2248987&lang=1&reg=3",
+          "previous_estimate": "BE"
+        },
+        {
+          "sector": "dairy",
+          "category": "Department of Animal Husbandry and Dairying",
+          "unit": "INR_crore",
+          "estimate": "BE",
+          "current": 6153.46,
+          "source_url": "https://www.pib.gov.in/FactsheetDetails.aspx?ModuleId=16&NoteId=150838&id=150838&lang=1&reg=6"
+        },
+        {
+          "sector": "fisheries",
+          "category": "Department of Fisheries",
+          "unit": "INR_crore",
+          "estimate": "BE",
+          "previous_year": "2025-26",
+          "previous": 2703.67,
+          "current": 2761.8,
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221582&lang=1&reg=1",
+          "previous_estimate": "BE"
+        },
+        {
+          "sector": "msme",
+          "category": "Ministry of Micro, Small and Medium Enterprises",
+          "unit": "INR_crore",
+          "estimate": "BE",
+          "previous_year": "2025-26",
+          "previous": 23168.15,
+          "current": 24566.27,
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2238242&lang=1&reg=3",
+          "previous_estimate": "BE"
+        }
+      ],
+      "announcements": [
+        {
+          "id": "livestock",
+          "sector": "dairy",
+          "title": "Support for livestock enterprises proposed",
+          "summary": "The speech proposes support for livestock entrepreneurship, including credit-linked measures and value chains.",
+          "status": "proposed",
+          "reference": "PIB · Union Budget 2026–27",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221788&lang=2&reg=48",
+          "impact": {
+            "why": "The proposal points to possible support for enterprise development.",
+            "who": "Livestock entrepreneurs and producer organisations.",
+            "opportunity": "Explore the feasibility of dairy services or value-chain businesses.",
+            "risk": "Programme rules, financing and local demand need independent checks.",
+            "steps": "Check official guidelines when issued and discuss costs with a lender."
+          },
+          "business_slugs": [
+            "dairy-farming"
+          ],
+          "scheme_slugs": [],
+          "status_as_of": "2026-02-01"
+        },
+        {
+          "id": "fisheries",
+          "sector": "fisheries",
+          "title": "Reservoir fisheries and market links",
+          "summary": "The speech describes initiatives for reservoir fisheries and stronger coastal value chains.",
+          "status": "proposed",
+          "reference": "PIB · Union Budget 2026–27",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221582&lang=1&reg=1",
+          "impact": {
+            "why": "Value-chain measures could affect fish producers and buyers.",
+            "who": "Fish farmers and producer organisations.",
+            "opportunity": "Assess a fish farming business against local conditions.",
+            "risk": "Water access, permissions and buyers must be verified.",
+            "steps": "Consult the fisheries department and estimate operating costs."
+          },
+          "business_slugs": [
+            "fish-farming"
+          ],
+          "scheme_slugs": [],
+          "status_as_of": "2026-02-01"
+        },
+        {
+          "id": "sme",
+          "sector": "msme",
+          "title": "SME Growth Fund proposed",
+          "summary": "The Finance Minister proposed a dedicated SME Growth Fund with an outlay of ₹10,000 crore. Selection criteria require official confirmation.",
+          "status": "proposed",
+          "reference": "PIB · Union Budget 2026–27",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221455&lang=1&reg=3",
+          "impact": {
+            "why": "Equity support could matter to some growing enterprises.",
+            "who": "SMEs meeting criteria that must be confirmed.",
+            "opportunity": "Review expansion plans and financing needs.",
+            "risk": "The fund outlay is not an individual entitlement. Availability and criteria require verification.",
+            "steps": "Check official fund notifications before making financing decisions."
+          },
+          "business_slugs": [
+            "flour-mill"
+          ],
+          "scheme_slugs": [
+            "pmegp"
+          ],
+          "status_as_of": "2026-02-01"
+        },
+        {
+          "id": "she-marts",
+          "sector": "rural",
+          "title": "Community retail outlets proposed",
+          "summary": "The speech proposes community-owned SHE Marts within cluster-level federations.",
+          "status": "proposed",
+          "reference": "PIB · Union Budget 2026–27",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2244646&lang=1&reg=6",
+          "impact": {
+            "why": "The proposal concerns rural women-led enterprise.",
+            "who": "Community federations and women entrepreneurs.",
+            "opportunity": "Explore retail operations where local demand is established.",
+            "risk": "The proposal does not establish a right to funding or a local outlet.",
+            "steps": "Check official implementation guidance and speak with local federations."
+          },
+          "business_slugs": [
+            "food-cart"
+          ],
+          "scheme_slugs": [
+            "pmegp"
+          ],
+          "status_as_of": "2026-02-01"
+        }
+      ]
+    },
+    {
+      "id": "union-2025",
+      "kind": "union",
+      "state": "",
+      "year": "2025-26",
+      "source_id": "union",
+      "publication_date": "2026-02-01",
+      "status": "historical_estimates",
+      "documents": [
+        {
+          "label": "Expenditure Statement 3",
+          "url": "https://www.indiabudget.gov.in/doc/eb/stat3a.pdf"
+        },
+        {
+          "label": "Union Budget archive",
+          "url": "https://www.indiabudget.gov.in/budget_archive/"
+        }
+      ],
+      "allocations": [
+        {
+          "sector": "agriculture",
+          "category": "Department of Agriculture and Farmers Welfare",
+          "unit": "INR_crore",
+          "estimate": "BE",
+          "current": 127290.16,
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2248987&lang=1&reg=3"
+        },
+        {
+          "sector": "fisheries",
+          "category": "Department of Fisheries",
+          "unit": "INR_crore",
+          "estimate": "BE",
+          "current": 2703.67,
+          "source_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2098615&lang=2&reg=48"
+        },
+        {
+          "sector": "msme",
+          "category": "Ministry of Micro, Small and Medium Enterprises",
+          "unit": "INR_crore",
+          "estimate": "BE",
+          "current": 23168.15,
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2099687&lang=2&reg=3"
+        }
+      ],
+      "announcements": []
+    },
+    {
+      "id": "mp-2026",
+      "kind": "state",
+      "state": "Madhya Pradesh",
+      "year": "2026-27",
+      "source_id": "mp",
+      "publication_date": "2026-02-18",
+      "status": "metadata_only",
+      "documents": [
+        {
+          "label": "Madhya Pradesh budget speech",
+          "url": "https://finance.mp.gov.in/uploads/media/Budget_speech_2026-27_.pdf"
+        },
+        {
+          "label": "Mera Budget",
+          "url": "https://finance.mp.gov.in/uploads/files/Mera_Budget_2026-27_ENGLISH.pdf"
+        },
+        {
+          "label": "Finance Department budget portal",
+          "url": "https://finance.mp.gov.in/budget"
+        }
+      ],
+      "allocations": [],
+      "announcements": []
+    }
+  ]
+}
